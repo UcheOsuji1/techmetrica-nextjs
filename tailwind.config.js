@@ -17,6 +17,7 @@ module.exports = {
     },
     extend: {
       colors: {
+        'footer-bg': '#3BAEB5',
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
