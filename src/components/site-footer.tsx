@@ -1,32 +1,38 @@
 import { siteConfig } from '@/config/site';
 import FAQ from './faq-accordion';
+import Link from 'next/link';
+import { TwitterLogoIcon, LinkedInLogoIcon } from '@radix-ui/react-icons';
 
 export function SiteFooter() {
   return (
-    <footer className=" py-6 md:px-8 md:py-0">
-      <div className="container flex flex-col items-center justify-center gap-4 md:h-24 md:flex-row">
-        <p className="text-center text-sm leading-loose text-secondary-foreground md:text-left">
-          &copy; {new Date().getFullYear()} Techmetrica. All rights reserved.
-          Built by{' '}
-          <a
-            href="https://nyvia.io"
-            target="_blank"
-            rel="noreferrer"
-            className="font-medium italic underline underline-offset-4"
-          >
-            Nyvia Projects
-          </a>
-          . The documentation is available on{' '}
-          <a
-            href={siteConfig.links.github}
-            target="_blank"
-            rel="noreferrer"
-            className="font-medium underline underline-offset-4"
-          >
-            GitHub
-          </a>
-          .
-        </p>
+    <footer className="py-4 md:px-8 md:py-0 h-28 bg-footer-bg text-black">
+      <div className="flex flex-row justify-around h-full">
+        <div className="flex flex-col justify-around h-full">
+          <p> Email: info@techmetrica.org </p>
+          <p> 2023 Techmetrica. All rights reserved. </p>
+        </div>
+        <div className="flex flex-col justify-around h-full">
+          <div className="flex flex-row text-2xl">
+            <p className="m-auto">Follow us:</p>
+            <Link
+              href="https://twitter.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center"
+            >
+              <TwitterLogoIcon className="w-6 h-6 m-2 fill-current" />
+            </Link>
+            <Link
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center"
+            >
+              <LinkedInLogoIcon className="w-6 h-6 m-2 fill-current" />
+            </Link>
+          </div>
+          <p className="flex justify-end"> Leave feedback-Legal</p>
+        </div>
       </div>
     </footer>
   );
