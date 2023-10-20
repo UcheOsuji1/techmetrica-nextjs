@@ -1,64 +1,53 @@
-import Link from 'next/link';
 
-import { siteConfig } from '@/config/site';
-import { cn } from '@/lib/utils';
-import { CommandMenu } from '@/components/command-menu';
-import { Icons } from '@/components/icons';
-import { MainNav } from '@/components/main-nav';
-import { MobileNav } from '@/components/mobile-nav';
-import { ModeToggle } from '@/components/mode-toggle';
-import { buttonVariants } from '@/components/ui/button';
+// import { siteConfig } from '@/config/site';
+// import { cn } from '@/lib/utils';
+// import { CommandMenu } from '@/components/command-menu';
+// import { Icons } from '@/components/icons';
+// import { MainNav } from '@/components/main-nav';
+// import { MobileNav } from '@/components/mobile-nav';
+// import { ModeToggle } from '@/components/mode-toggle';
+// import { buttonVariants } from '@/components/ui/button';
+
+import Link from 'next/link';
+import { Roboto_Slab, Raleway } from 'next/font/google'
+
+const roboto_slab = Roboto_Slab({ subsets: ['latin'] })
+const raleway = Raleway({ subsets: ['latin'] })
+
+const black_semibold_break = 'text-black font-semibold break-words'
+const nav_link = `${black_semibold_break} text-x1 ${raleway.className}`
 
 export function SiteHeader() {
   return (
-    // <header className="supports-backdrop-blur:bg-background/60 sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
     <header className="supports-backdrop-blur:bg-background/60 sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
-      <div className="container flex h-14 items-center">
-        <MainNav />
-        <MobileNav />
-        <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
-          <div className="w-full flex-1 md:w-auto md:flex-none">
-            <CommandMenu />
+      <nav className="bg-white-500 p-4">
+        <div className="container mx-auto flex items-center justify-between">
+          <div className="text-black font-bold text-xl">
+            <Link href="/">
+              <span className={`text-5xl ${black_semibold_break} ${roboto_slab.className}`}>TECHMETRICA</span>
+            </Link>
           </div>
-          <nav className="flex items-center">
-            <Link
-              href={siteConfig.links.github}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <div
-                className={cn(
-                  buttonVariants({
-                    variant: 'ghost',
-                  }),
-                  'w-9 px-0',
-                )}
-              >
-                <Icons.gitHub className="h-4 w-4" />
-                <span className="sr-only">GitHub</span>
-              </div>
+          <div className="space-x-4">
+            <Link href="/play-games">
+              <span className={`${nav_link}`}>Play Games</span>
             </Link>
-            <Link
-              href={siteConfig.links.twitter}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <div
-                className={cn(
-                  buttonVariants({
-                    variant: 'ghost',
-                  }),
-                  'w-9 px-0',
-                )}
-              >
-                <Icons.twitter className="h-4 w-4 fill-current" />
-                <span className="sr-only">Twitter</span>
-              </div>
+            <Link href="/about-us">
+              <span className={`${nav_link}`}>About Us</span>
             </Link>
-            <ModeToggle />
-          </nav>
+            <Link href="/contact">
+              <span className={`${nav_link}`}>Contact</span>
+            </Link>
+          </div>
+          <div className="space-x-4">
+            <Link href="/sign-in">
+              <span className={`${nav_link}`}>Sign In</span>
+            </Link>
+            <Link href="/sign-up">
+              <span className={`${nav_link}`}>Sign Up</span>
+            </Link>
+          </div>
         </div>
-      </div>
+      </nav>
     </header>
   );
 }
