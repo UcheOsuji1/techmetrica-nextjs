@@ -8,7 +8,7 @@
 // import { ModeToggle } from '@/components/mode-toggle';
 // import { buttonVariants } from '@/components/ui/button';
 
-// import "./Site-Header.css";
+import "./header.css"
 import Link from 'next/link';
 import { Roboto_Slab, Raleway } from 'next/font/google'
 
@@ -44,13 +44,10 @@ export function SiteHeader() {
               <Link href="/sign-in">
                 <span className={`${nav_link}`}>Sign In</span>
               </Link>
-              <Link href="/sign-up">
-              <div className="signup-container relative">
-                  <div className="signup px-4 py-3 border-4 border-red-600 z-1">
+              <Link href="/sign-up" className="signup relative">
+                  <div className="px-4 py-3 border-4 border-red-600 relative z-1">
                     <span className={signup}>Sign Up</span>
                   </div>
-                  <div className="signup-bg h-full w-full relative z-0"></div>
-                </div>
               </Link>
             </div>
         </div>
