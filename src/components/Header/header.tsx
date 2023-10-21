@@ -1,24 +1,22 @@
-
 // import { siteConfig } from '@/config/site';
 // import { cn } from '@/lib/utils';
 // import { CommandMenu } from '@/components/command-menu';
 // import { Icons } from '@/components/icons';
-// import { MainNav } from '@/components/main-nav';
 // import { MobileNav } from '@/components/mobile-nav';
 // import { ModeToggle } from '@/components/mode-toggle';
 // import { buttonVariants } from '@/components/ui/button';
 
-import "./header.css"
+import './header.css';
 import Link from 'next/link';
-import { Roboto_Slab, Raleway } from 'next/font/google'
+import { Roboto_Slab, Raleway } from 'next/font/google';
 
-const roboto_slab = Roboto_Slab({ subsets: ['latin'] })
-const raleway = Raleway({ subsets: ['latin'] })
+const roboto_slab = Roboto_Slab({ subsets: ['latin'] });
+const raleway = Raleway({ subsets: ['latin'] });
 
-const nav_link_font = `${raleway.className}`
-const signup_font = `${raleway.className}`
+const nav_link_font = `${raleway.className}`;
+const signup_font = `${raleway.className}`;
 
-export function SiteHeader() {
+export function Header() {
   return (
     <header className="supports-backdrop-blur:bg-background/60 sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
       <nav className="bg-white-500 p-4">
@@ -40,7 +38,7 @@ export function SiteHeader() {
               <span className={`${nav_link_font}`}>Sign In</span>
             </Link>
             <Link href="/sign-up" className={`signup ${signup_font}`}>
-                <span>Sign Up</span>
+              <span>Sign Up</span>
             </Link>
           </div>
         </div>
