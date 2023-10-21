@@ -15,39 +15,32 @@ import { Roboto_Slab, Raleway } from 'next/font/google'
 const roboto_slab = Roboto_Slab({ subsets: ['latin'] })
 const raleway = Raleway({ subsets: ['latin'] })
 
-const black_semibold_break = 'text-black font-semibold break-words'
-const nav_link = `${black_semibold_break} text-x1 ${raleway.className}`
-const signup = ` text-center text-red-600 font-semibold break-words ${raleway.className}`
+const nav_link_font = `${raleway.className}`
+const signup_font = `${raleway.className}`
 
 export function SiteHeader() {
   return (
     <header className="supports-backdrop-blur:bg-background/60 sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
       <nav className="bg-white-500 p-4">
-        <div className="container mx-auto flex items-stretch justify-between">
-          <div className="text-black font-bold text-xl">
-            <Link href="/">
-              <span className={`text-5xl ${black_semibold_break} ${roboto_slab.className}`}>TECHMETRICA</span>
+        <div className="container mx-auto flex justify-between">
+          <Link className="logo" href="/">
+            <span className={`${roboto_slab.className}`}>TECHMETRICA</span>
+          </Link>
+          <div className="navlinks">
+            <Link href="/play-games" className="navlinks__link">
+              <span className={`${nav_link_font}`}>Play Games</span>
             </Link>
-          </div>
-          <div className="space-x-4 flex">
-            <Link href="/play-games" className="navlink">
-              <span className={`${nav_link}`}>Play Games</span>
+            <Link href="/about-us" className="navlinks__link">
+              <span className={`${nav_link_font}`}>About Us</span>
             </Link>
-            <Link href="/about-us" className="navlink">
-              <span className={`${nav_link}`}>About Us</span>
-            </Link>
-            <Link href="/contact" className="navlink">
-              <span className={`${nav_link}`}>Contact</span>
+            <Link href="/contact" className="navlinks__link">
+              <span className={`${nav_link_font}`}>Contact</span>
             </Link>   
-          </div>
-          <div className="flex justify-center items-stretch gap-x-4">
-            <Link href="/sign-in" className="navlink">
-              <span className={`${nav_link}`}>Sign In</span>
+            <Link href="/sign-in" className="navlinks__link">
+              <span className={`${nav_link_font}`}>Sign In</span>
             </Link>
-            <Link href="/sign-up" className="signup">
-                <div className="px-4 py-3">
-                  <span className={signup}>Sign Up</span>
-                </div>
+            <Link href="/sign-up" className={`signup ${signup_font}`}>
+                <span>Sign Up</span>
             </Link>
           </div>
         </div>

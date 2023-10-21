@@ -1,15 +1,36 @@
-.navlink {
+.logo {
+    font-size: 3rem;
+    line-height: 1;
+    color: #000;
+    font-weight: 700;
+}
+
+.navlinks {
+    width: 100%;
+    display: flex;
+    color: #000;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.navlinks__link {
     display: flex;
     align-items: center;
 }
 
-.navlink:focus,
-.navlink:hover {
+.navlinks__link:focus,
+.navlinks__link:hover {
     border: solid 2px #d63335;
 }
 
 .signup {
+    padding: 3px 4px;
+    display: flex;
+    align-items: center;
     border: solid 4px #d63335;
+    color: #d63335;
     transition: all 0.1s;
 }
 
