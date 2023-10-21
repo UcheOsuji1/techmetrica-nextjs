@@ -1,4 +1,4 @@
-import FAQ from '@/components/faq-accordion';
+import FAQ from '@/components/FaqAccordion/faq-accordion';
 import Image from 'next/image';
 
 interface AboutLayoutProps {

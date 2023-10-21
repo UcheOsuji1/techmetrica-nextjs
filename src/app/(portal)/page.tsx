@@ -1,4 +1,4 @@
-import FAQ from '@/components/faq-accordion';
+import FAQ from '@/components/FaqAccordion/faq-accordion';
 import { DemographicForm } from '@/components/form/form';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';

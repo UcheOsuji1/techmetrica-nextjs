@@ -1,6 +1,6 @@
-import { ModeToggle } from '@/components/mode-toggle';
-import { SiteFooter } from '@/components/site-footer';
-import { SiteHeader } from '@/components/site-header';
+import { ModeToggle } from '@/components/Header/mode-toggle';
+import { SiteFooter } from '@/components/Footer/site-footer';
+import { SiteHeader } from '@/components/Header/site-header';
 import { ThemeProvider } from '@/components/theme-provider';
 import { siteConfig } from '@/config/site';
 import '@/styles/globals.css';
