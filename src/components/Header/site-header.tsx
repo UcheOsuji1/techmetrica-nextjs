@@ -8,6 +8,7 @@
 // import { ModeToggle } from '@/components/mode-toggle';
 // import { buttonVariants } from '@/components/ui/button';
 
+// import "./Site-Header.css";
 import Link from 'next/link';
 import { Roboto_Slab, Raleway } from 'next/font/google'
 
@@ -16,6 +17,7 @@ const raleway = Raleway({ subsets: ['latin'] })
 
 const black_semibold_break = 'text-black font-semibold break-words'
 const nav_link = `${black_semibold_break} text-x1 ${raleway.className}`
+const signup = ` text-center text-red-600 font-semibold break-words ${raleway.className}`
 
 export function SiteHeader() {
   return (
@@ -27,25 +29,30 @@ export function SiteHeader() {
               <span className={`text-5xl ${black_semibold_break} ${roboto_slab.className}`}>TECHMETRICA</span>
             </Link>
           </div>
-          <div className="space-x-4">
-            <Link href="/play-games">
-              <span className={`${nav_link}`}>Play Games</span>
-            </Link>
-            <Link href="/about-us">
-              <span className={`${nav_link}`}>About Us</span>
-            </Link>
-            <Link href="/contact">
-              <span className={`${nav_link}`}>Contact</span>
-            </Link>
-          </div>
-          <div className="space-x-4">
-            <Link href="/sign-in">
-              <span className={`${nav_link}`}>Sign In</span>
-            </Link>
-            <Link href="/sign-up">
-              <span className={`${nav_link}`}>Sign Up</span>
-            </Link>
-          </div>
+            <div className="space-x-4">
+              <Link href="/play-games">
+                <span className={`${nav_link}`}>Play Games</span>
+              </Link>
+              <Link href="/about-us">
+                <span className={`${nav_link}`}>About Us</span>
+              </Link>
+              <Link href="/contact">
+                <span className={`${nav_link}`}>Contact</span>
+              </Link>
+            </div>
+            <div className="flex justify-center items-center gap-x-4">
+              <Link href="/sign-in">
+                <span className={`${nav_link}`}>Sign In</span>
+              </Link>
+              <Link href="/sign-up">
+              <div className="signup-container relative">
+                  <div className="signup px-4 py-3 border-4 border-red-600 z-1">
+                    <span className={signup}>Sign Up</span>
+                  </div>
+                  <div className="signup-bg h-full w-full relative z-0"></div>
+                </div>
+              </Link>
+            </div>
         </div>
       </nav>
     </header>
