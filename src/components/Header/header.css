@@ -1,21 +1,23 @@
+.navlink {
+    display: flex;
+    align-items: center;
+}
+
+.navlink:focus,
+.navlink:hover {
+    border: solid 2px #d63335;
+}
+
 .signup {
+    border: solid 4px #d63335;
     transition: all 0.1s;
 }
 
 .signup:hover,
 .signup:focus {
     transform: translate(8px, -7px);
-    box-shadow: -8px 7px 0px 0px rgba(178,41,43,1);
+    box-shadow: -8px 7px 0px 0px rgb(178, 41, 43);
 }
-
-/* .signup::before,
-.signup::before {
-    content: "";
-    background-color: #b2292b;
-    height: 100%;
-    width: 100%;
-    position: absolute;
-} */
 
 .signup:active {
     transform: translate(0, 0);

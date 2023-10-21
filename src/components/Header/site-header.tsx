@@ -23,33 +23,33 @@ export function SiteHeader() {
   return (
     <header className="supports-backdrop-blur:bg-background/60 sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
       <nav className="bg-white-500 p-4">
-        <div className="container mx-auto flex items-center justify-between">
+        <div className="container mx-auto flex items-stretch justify-between">
           <div className="text-black font-bold text-xl">
             <Link href="/">
               <span className={`text-5xl ${black_semibold_break} ${roboto_slab.className}`}>TECHMETRICA</span>
             </Link>
           </div>
-            <div className="space-x-4">
-              <Link href="/play-games">
-                <span className={`${nav_link}`}>Play Games</span>
-              </Link>
-              <Link href="/about-us">
-                <span className={`${nav_link}`}>About Us</span>
-              </Link>
-              <Link href="/contact">
-                <span className={`${nav_link}`}>Contact</span>
-              </Link>
-            </div>
-            <div className="flex justify-center items-center gap-x-4">
-              <Link href="/sign-in">
-                <span className={`${nav_link}`}>Sign In</span>
-              </Link>
-              <Link href="/sign-up" className="signup relative">
-                  <div className="px-4 py-3 border-4 border-red-600 relative z-1">
-                    <span className={signup}>Sign Up</span>
-                  </div>
-              </Link>
-            </div>
+          <div className="space-x-4 flex">
+            <Link href="/play-games" className="navlink">
+              <span className={`${nav_link}`}>Play Games</span>
+            </Link>
+            <Link href="/about-us" className="navlink">
+              <span className={`${nav_link}`}>About Us</span>
+            </Link>
+            <Link href="/contact" className="navlink">
+              <span className={`${nav_link}`}>Contact</span>
+            </Link>   
+          </div>
+          <div className="flex justify-center items-stretch gap-x-4">
+            <Link href="/sign-in" className="navlink">
+              <span className={`${nav_link}`}>Sign In</span>
+            </Link>
+            <Link href="/sign-up" className="signup">
+                <div className="px-4 py-3">
+                  <span className={signup}>Sign Up</span>
+                </div>
+            </Link>
+          </div>
         </div>
       </nav>
     </header>
