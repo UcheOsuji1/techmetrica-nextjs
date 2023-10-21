@@ -35,7 +35,7 @@ export function SiteHeader() {
             </Link>
             <Link href="/contact" className="navlinks__link">
               <span className={`${nav_link_font}`}>Contact</span>
-            </Link>   
+            </Link>
             <Link href="/sign-in" className="navlinks__link">
               <span className={`${nav_link_font}`}>Sign In</span>
             </Link>

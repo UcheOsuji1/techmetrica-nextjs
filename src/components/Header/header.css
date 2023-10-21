@@ -6,8 +6,9 @@
 }
 
 .navlinks {
-    width: 100%;
+    width: 55%;
     display: flex;
+    column-gap: 20px;
     color: #000;
     font-size: 18px;
     font-style: normal;
@@ -18,18 +19,25 @@
 .navlinks__link {
     display: flex;
     align-items: center;
+    padding: 8px;
 }
 
-.navlinks__link:focus,
-.navlinks__link:hover {
-    border: solid 2px #d63335;
+/* .navlinks__link:hover, */
+.navlinks__link:focus {
+    background-color: rgb(214, 51, 53, 0.2);
+    border-radius: 3px;
+}
+
+.navlinks__link:nth-of-type(4) {
+    margin-left: auto;
 }
 
 .signup {
-    padding: 3px 4px;
+    padding: 3px 16px;
     display: flex;
     align-items: center;
     border: solid 4px #d63335;
+    border-radius: 3px;
     color: #d63335;
     transition: all 0.1s;
 }
