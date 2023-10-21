@@ -1,5 +1,5 @@
 import { siteConfig } from '@/config/site';
-import FAQ from './faq-accordion';
+import FAQ from '../FaqAccordion/faq-accordion';
 import Link from 'next/link';
 import { TwitterLogoIcon, LinkedInLogoIcon } from '@radix-ui/react-icons';
 

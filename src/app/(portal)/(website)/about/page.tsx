@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
 import { LinkedInLogoIcon, EnvelopeClosedIcon } from '@radix-ui/react-icons';
 import Link from 'next/link';
-import FAQ from '@/components/faq-accordion';
+import FAQ from '@/components/FaqAccordion/faq-accordion';
 import { Separator } from '@/components/ui/separator';
 const About = () => {
   return (
