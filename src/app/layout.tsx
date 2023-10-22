@@ -1,6 +1,6 @@
 import { ModeToggle } from '@/components/Header/mode-toggle';
 import { SiteFooter } from '@/components/Footer/site-footer';
-import { SiteHeader } from '@/components/Header/site-header';
+import { Header } from '@/components/Header/header';
 import { ThemeProvider } from '@/components/theme-provider';
 import { siteConfig } from '@/config/site';
 import '@/styles/globals.css';
@@ -74,8 +74,8 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="relative flex min-h-screen flex-col">
-            <SiteHeader />
+          <div className="relative flex min-h-screen px-120 flex-col">
+            <Header />
             <div className="flex-1">{children}</div>
             <SiteFooter />
           </div>
