@@ -6,13 +6,8 @@ import Link from 'next/link';
 
 export default function Home() {
   return (
-    <main className="w-screen p-10">
-      <Link href="/forms">
-        <Button size="lg">Test Form</Button>
-      </Link>
-      <div className="relative bottom-0 w-full">
-        <FAQ />
-      </div>
+    <main className="">
+      
     </main>
-  );
+  )
 }

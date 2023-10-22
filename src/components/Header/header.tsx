@@ -18,9 +18,9 @@ const signup_font = `${raleway.className}`;
 
 export function Header() {
   return (
-    <header className="supports-backdrop-blur:bg-background/60 sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
-      <nav className="bg-white-500 p-4">
-        <div className="container mx-auto flex justify-between">
+    <header>
+      <nav className="header bg-white-500 py-4 px-[120px]">
+        <div className="mx-auto flex justify-between">
           <Link className="logo" href="/">
             <span className={`${roboto_slab.className}`}>TECHMETRICA</span>
           </Link>
