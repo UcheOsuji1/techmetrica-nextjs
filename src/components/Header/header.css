@@ -1,3 +1,7 @@
+.header {
+    height: var(--header-height);
+}
+
 .logo {
     font-size: 3rem;
     line-height: 1;
