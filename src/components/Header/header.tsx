@@ -22,7 +22,7 @@ export function Header() {
       <nav className="header bg-white-500 py-4 px-[120px]">
         <div className="mx-auto flex justify-between">
           <Link className="logo" href="/">
-            <span className={`${roboto_slab.className}`}>TECHMETRICA</span>
+            <h1 className={`${roboto_slab.className}`}>TECHMETRICA</h1>
           </Link>
           <div className="navlinks">
             <Link href="/play-games" className="navlinks__link">
