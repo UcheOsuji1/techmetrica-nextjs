@@ -1,4 +1,57 @@
 .HomePageOne {
     height: calc(100vh - var(--header-height));
+    display: flex;
 }
 
+/* ------------------------------------------------------ */
+
+.HomePageOne__left-side {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 11px;
+}
+
+.left-side__heading {
+    display: flex;
+    flex-direction: column;
+
+    color: #210140;
+    font-size: 55px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 63.8px;
+}
+
+.left-side__text-area {
+    display: flex;
+    flex-direction: column;
+}
+
+.left-side__text {
+    color: #210140;
+    font-size: 35px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 48.3px;
+}
+
+.left-side__buttons {
+    display: flex;
+    column-gap: 20px
+}
+
+.left-side__button {
+
+}
+
+.left-side__subtext {
+    color: #210140;
+    text-align: center;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 22.4px;
+}
+
+/* ------------------------------------------------------ */
