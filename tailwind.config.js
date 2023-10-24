@@ -18,6 +18,11 @@ module.exports = {
     extend: {
       colors: {
         'footer-bg': '#3BAEB5',
+        'techmetrica-green': '#3BAEB5',
+        'techmetrica-red': '#D63335',
+        'techmetrica-dark-red': '#B2292B',
+        cream: '#F2D4AE',
+
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
