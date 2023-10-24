@@ -1,10 +1,10 @@
-import "./HomePageTwo.css"
+import './HomePageTwo.css';
 import React from 'react';
-import SmallGameCard from '@/components/SmallGameCard.tsx/SmallGameCard';
-import { Games } from '@/components/SmallGameCard.tsx/SmallGameCard';
+import GameCard from '@/components/GameCard/GameCard';
+import { Games, Sizes } from '@/components/GameCard/GameCard';
 import Link from 'next/link';
 import SkewedTitle from '@/components/SkewedTitle/SkewedTitle';
-import { FONT_SIZES } from "@/components/SkewedTitle/SkewedTitle";
+import { FONT_SIZES } from '@/components/SkewedTitle/SkewedTitle';
 
 function HomePageTwo() {
   return (
@@ -12,28 +12,19 @@ function HomePageTwo() {
       <SkewedTitle
         className="HomePageTwo__title"
         text="Pick A Game to Get Started"
-        bg_color='techmetrica-dark-red'
-        fg_color='techmetrica-red'
+        bg_color="techmetrica-dark-red"
+        fg_color="techmetrica-red"
         font_size={FONT_SIZES.LARGE}
       />
       <div className="flex flex-row justify-evenly w-full">
         <Link href={'/'}>
-          <SmallGameCard
-            src={`/images/${Games.TRYBUY}.png`}
-            alt={Games.TRYBUY}
-          />
+          <GameCard src={`/images/${Games.TRYBUY}.png`} alt={Games.TRYBUY} size={Sizes.SMALL} />
         </Link>
         <Link href={'/'}>
-          <SmallGameCard
-            src={`/images/${Games.SENSIBOT}.png`}
-            alt={Games.SENSIBOT}
-          />
+          <GameCard src={`/images/${Games.SENSIBOT}.png`} alt={Games.SENSIBOT} size={Sizes.SMALL} />
         </Link>
         <Link href={'/drone-game'}>
-          <SmallGameCard
-            src={`/images/${Games.DRONES}.png`}
-            alt={Games.DRONES}
-          />
+          <GameCard src={`/images/${Games.DRONES}.png`} alt={Games.DRONES} size={Sizes.SMALL} />
         </Link>
       </div>
     </section>
