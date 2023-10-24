@@ -4,6 +4,10 @@ import GreenFilledButton from '@/components/Buttons/GreenFilledButton/GreenFille
 import { Raleway } from 'next/font/google';
 import SkewedTitle from '@/components/SkewedTitle/SkewedTitle';
 import { FONT_SIZES } from '@/components/SkewedTitle/SkewedTitle';
+import GameCard from '@/components/GameCard/GameCard';
+import { Games, Sizes } from '@/components/GameCard/GameCard';
+import Link from 'next/link';
+
 
 const raleway = Raleway({ subsets: ['latin'] });
 
@@ -33,7 +37,13 @@ export default function HomePageOne() {
           bg_color='techmetrica-dark-green'
           font_size={FONT_SIZES.MEDIUM}
         />
-        {/* TODO: Add BigCard Component */}
+        <Link href="/">
+          <GameCard
+            src={`/images/${Games.TRYBUY}.png`}
+            alt={Games.TRYBUY}
+            size={Sizes.MEDIUM}
+            />
+          </Link>
       </div>
     </section>
   );

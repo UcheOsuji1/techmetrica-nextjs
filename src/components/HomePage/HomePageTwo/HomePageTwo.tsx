@@ -16,7 +16,7 @@ function HomePageTwo() {
         fg_color="techmetrica-red"
         font_size={FONT_SIZES.LARGE}
       />
-      <div className="flex flex-row justify-evenly w-full">
+      <div className="HomePageTwo__game-area">
         <Link href={'/'}>
           <GameCard src={`/images/${Games.TRYBUY}.png`} alt={Games.TRYBUY} size={Sizes.SMALL} />
         </Link>

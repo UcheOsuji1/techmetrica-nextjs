@@ -30,13 +30,13 @@ const Small: SizeConfig = {
 }
 
 const Medium: SizeConfig = {
-  width: 600,
-  height: 600
+  width: 480,
+  height: 480
 }
 
 const Large: SizeConfig = {
-  width: 800,
-  height: 800
+  width: 560,
+  height: 560
 }
 
 const SIZES = {
@@ -54,7 +54,7 @@ export default function GameCard({ src, alt, size }: GameCardProps) {
   
   return (
     <Image
-      className="hover:brightness-125 hover:translate-y-[-20px]"
+      className="hover:brightness-125 hover:translate-y-[-20px] hover:cursor-pointer"
       src={src}
       alt={alt}
       width={selectedSize.width}
