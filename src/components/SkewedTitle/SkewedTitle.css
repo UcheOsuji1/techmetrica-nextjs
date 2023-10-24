@@ -1,11 +1,15 @@
 .SkewedTitle__small {
     font-size: 16px;
+    /* padding: ; */
 }
 
 .SkewedTitle__medium {
-    font-size: 28px
+    font-size: 28px;
+    padding: 13px 52px;
 }
 
 .SkewedTitle__large {
-    font-size: 44px
+    font-size: 44px;
+    padding: 30px 200px;
 }
+

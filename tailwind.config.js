@@ -96,7 +96,7 @@ module.exports = {
   plugins: [require('tailwindcss-animate')],
   safelist: [
     {
-      pattern: /(bg)-(techmetrica|techmetrica-dark)-(red|green)/,
-    },
+      pattern: /(bg)-(techmetrica|techmetrica-dark)-(red|green)/
+    }
   ],
 };

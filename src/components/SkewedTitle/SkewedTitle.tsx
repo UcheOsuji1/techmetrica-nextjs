@@ -11,13 +11,13 @@ export enum FONT_SIZES {
 export default function SkewedTitle({ className="", text="", fg_color="", bg_color="", font_size=FONT_SIZES.SMALL}) { 
     return (
     <div className={`${className} SkewedTitle flex justify-center relative select-none`}>
-        <div className={`bg-${bg_color} h-fit p-8 -skew-x-12 absolute top-8  m-auto`}>
-          <p className={`SkewedTitle__text ${roboto_slab.className} ${font_size} flex ml-auto mr-auto justify-center skew-x-12 font-[700]`}>
+        <div className={`bg-${bg_color} ${font_size} h-fit -skew-x-[48deg] translate-y-[8px] translate-x-[-23px] absolute`}>
+          <p className={`SkewedTitle__text ${roboto_slab.className} flex ml-auto mr-auto justify-center skew-x-[48deg] font-[700]`}>
             {text}
           </p>
         </div>
-        <div className={`bg-${fg_color} h-fit p-8 mt-5 -skew-x-12 inset-x-2 relative`}>
-          <p className={`SkewedTitle__text ${roboto_slab.className} ${font_size} flex ml-auto mr-auto justify-center skew-x-12 font-[700]`}>
+        <div className={`bg-${fg_color} ${font_size} h-fit -skew-x-[48deg] relative`}>
+          <p className={`SkewedTitle__text ${roboto_slab.className} flex ml-auto mr-auto justify-center skew-x-[48deg] font-[700]`}>
             {text}
           </p>
         </div>
