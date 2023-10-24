@@ -8,7 +8,7 @@
 .HomePageOne__left-side {
     display: flex;
     flex-direction: column;
-    align-items: start;
+    align-items: flex-start;
     gap: 11px;
 }
 
@@ -55,3 +55,14 @@
 }
 
 /* ------------------------------------------------------ */
+
+.HomePageOne__right-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.right-side__title {
+    color: #ffffff;
+}
+

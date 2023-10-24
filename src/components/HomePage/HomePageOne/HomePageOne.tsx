@@ -2,6 +2,8 @@ import './HomePageOne.css';
 import SignupButton from '@/components/Buttons/SignupButton/SignupButton';
 import GreenFilledButton from '@/components/Buttons/GreenFilledButton/GreenFilledButton';
 import { Raleway } from 'next/font/google';
+import SkewedTitle from '@/components/SkewedTitle/SkewedTitle';
+import { FONT_SIZES } from '@/components/SkewedTitle/SkewedTitle';
 
 const raleway = Raleway({ subsets: ['latin'] });
 
@@ -24,7 +26,13 @@ export default function HomePageOne() {
         <span className={`left-side__subtext ${raleway.className}`}>Sign up for quicker gameplay!</span>
       </div>
       <div className="HomePageOne__right-side">
-        {/* TODO: Featured Game title */}
+        <SkewedTitle
+          className='right-side__title'
+          text="Featured Game"
+          fg_color='techmetrica-green'
+          bg_color='techmetrica-dark-green'
+          font_size={FONT_SIZES.MEDIUM}
+        />
         {/* TODO: Add BigCard Component */}
       </div>
     </section>

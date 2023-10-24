@@ -8,7 +8,7 @@
  
 .GreenFilledButton:hover,
 .GreenFilledButton:focus {
-    box-shadow: -8px 7px 0px 0px rgb(84, 135, 140);
+    box-shadow: -8px 7px 0px 0px #54878c;
 }
 
 .GreenFilledButton:active {

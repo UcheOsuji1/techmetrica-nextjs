@@ -18,9 +18,10 @@ module.exports = {
     extend: {
       colors: {
         'footer-bg': '#3BAEB5',
-        'techmetrica-green': '#3BAEB5',
         'techmetrica-red': '#D63335',
         'techmetrica-dark-red': '#B2292B',
+        'techmetrica-green': '#3BAEB5',
+        'techmetrica-dark-green': '#54878c',
         cream: '#F2D4AE',
 
         border: 'hsl(var(--border))',
@@ -93,4 +94,9 @@ module.exports = {
     },
   },
   plugins: [require('tailwindcss-animate')],
+  safelist: [
+    {
+      pattern: /(bg)-(techmetrica|techmetrica-dark)-(red|green)/,
+    },
+  ],
 };

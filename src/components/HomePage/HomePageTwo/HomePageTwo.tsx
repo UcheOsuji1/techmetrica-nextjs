@@ -1,10 +1,10 @@
 import "./HomePageTwo.css"
 import React from 'react';
 import SmallGameCard from '@/components/SmallGameCard.tsx/SmallGameCard';
-import { FONT_SIZES } from "@/components/SkewedTitle/SkewedTitle";
 import { Games } from '@/components/SmallGameCard.tsx/SmallGameCard';
 import Link from 'next/link';
 import SkewedTitle from '@/components/SkewedTitle/SkewedTitle';
+import { FONT_SIZES } from "@/components/SkewedTitle/SkewedTitle";
 
 function HomePageTwo() {
   return (
@@ -12,8 +12,8 @@ function HomePageTwo() {
       <SkewedTitle
         className="HomePageTwo__title"
         text="Pick A Game to Get Started"
-        bg_color='bg-techmetrica-dark-red'
-        fg_color='bg-techmetrica-red'
+        bg_color='techmetrica-dark-red'
+        fg_color='techmetrica-red'
         font_size={FONT_SIZES.LARGE}
       />
       <div className="flex flex-row justify-evenly w-full">
