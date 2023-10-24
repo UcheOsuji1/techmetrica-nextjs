@@ -1,0 +1,17 @@
+.SignupButton {
+    border: solid 4px #d63335;
+
+    color: #d63335;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.SignupButton:hover,
+.SignupButton:focus {
+    box-shadow: -8px 7px 0px 0px rgb(178, 41, 43);
+}
+
+.SignupButton:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+  }
