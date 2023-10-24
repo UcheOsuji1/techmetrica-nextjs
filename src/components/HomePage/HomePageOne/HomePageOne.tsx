@@ -24,7 +24,7 @@ export default function HomePageOne() {
         <span className={`left-side__subtext ${raleway.className}`}>Sign up for quicker gameplay!</span>
       </div>
       <div className="HomePageOne__right-side">
-        <h2 className="right-side__heading"></h2>
+        {/* TODO: Featured Game title */}
         {/* TODO: Add BigCard Component */}
       </div>
     </section>

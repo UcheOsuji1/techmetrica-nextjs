@@ -1,0 +1,7 @@
+.HomePageTwo {
+    height: calc(100vh - var(--footer-height));
+}
+
+.HomePageTwo__title {
+    color: #fff
+}

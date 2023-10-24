@@ -5,7 +5,7 @@ import { TwitterLogoIcon, LinkedInLogoIcon } from '@radix-ui/react-icons';
 
 export function SiteFooter() {
   return (
-    <footer className="py-4 px-[120px] md:py-0 h-28 bg-footer-bg text-black">
+    <footer className="py-4 px-[120px] md:py-0 h-[112px] bg-footer-bg text-black">
       <div className="flex flex-row justify-between h-full">
         <div className="flex flex-col justify-around h-full">
           <p> Email: info@techmetrica.org </p>

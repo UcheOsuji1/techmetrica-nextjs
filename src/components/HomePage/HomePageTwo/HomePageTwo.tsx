@@ -1,28 +1,14 @@
+import "./HomePageTwo.css"
 import React from 'react';
 import SmallGameCard from '@/components/ui/SmallGameCard';
 import { Games } from '@/components/ui/SmallGameCard';
-import { Roboto_Slab, Raleway } from 'next/font/google';
 import Link from 'next/link';
-
-const roboto_slab = Roboto_Slab({ subsets: ['latin'] });
+import SkewedTitle from '@/components/SkewedTitle/SkewedTitle';
 
 function HomePageTwo() {
   return (
-    <section className="h-screen bg-cream flex flex-col">
-      <div className="flex justify-center h-1/3 relative">
-        <div className="bg-techmetrica-dark-red h-fit w-1/3 p-8  -skew-x-12 absolute top-8  m-auto ">
-          <p className="flex ml-auto mr-auto justify-center skew-x-12 text-2xl">
-            Pick A Game to Get Started
-          </p>
-        </div>
-        <div className="bg-techmetrica-red h-fit w-1/3 p-8 mt-5 -skew-x-12 inset-x-2 relative">
-          <p
-            className={`flex ml-auto mr-auto justify-center skew-x-12 text-2xl font-bold `}
-          >
-            Pick A Game to Get Started
-          </p>
-        </div>
-      </div>
+    <section className="HomePageTwo bg-cream flex flex-col">
+      <SkewedTitle className="HomePageTwo__title" text="Pick A Game to Get Started" bg_color='bg-techmetrica-dark-red' fg_color='bg-techmetrica-red' />
       <div className="flex flex-row justify-evenly w-full">
         <Link href={'/'}>
           <SmallGameCard
