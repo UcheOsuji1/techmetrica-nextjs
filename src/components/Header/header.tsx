@@ -9,12 +9,12 @@
 import './header.css';
 import Link from 'next/link';
 import { Roboto_Slab, Raleway } from 'next/font/google';
+import SignupButton from '../Buttons/SignupButton/SignupButton';
 
 const roboto_slab = Roboto_Slab({ subsets: ['latin'] });
 const raleway = Raleway({ subsets: ['latin'] });
 
 const nav_link_font = `${raleway.className}`;
-const signup_font = `${raleway.className}`;
 
 export function Header() {
   return (
@@ -22,7 +22,7 @@ export function Header() {
       <nav className="header bg-white-500 py-4 px-[120px]">
         <div className="mx-auto flex justify-between">
           <Link className="logo" href="/">
-            <span className={`${roboto_slab.className}`}>TECHMETRICA</span>
+            <h1 className={`${roboto_slab.className}`}>TECHMETRICA</h1>
           </Link>
           <div className="navlinks">
             <Link href="/play-games" className="navlinks__link">
@@ -37,9 +37,7 @@ export function Header() {
             <Link href="/sign-in" className="navlinks__link">
               <span className={`${nav_link_font}`}>Sign In</span>
             </Link>
-            <Link href="/sign-up" className={`signup ${signup_font}`}>
-              <span>Sign Up</span>
-            </Link>
+            <SignupButton />
           </div>
         </div>
       </nav>

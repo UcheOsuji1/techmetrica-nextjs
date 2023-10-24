@@ -1,0 +1,17 @@
+.GreenFilledButton {   
+    background-color: #3BAEB5;
+
+    color: #FFF;
+    font-size: 22px;
+    font-weight: 600;
+}
+ 
+.GreenFilledButton:hover,
+.GreenFilledButton:focus {
+    box-shadow: -8px 7px 0px 0px #54878c;
+}
+
+.GreenFilledButton:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+  }

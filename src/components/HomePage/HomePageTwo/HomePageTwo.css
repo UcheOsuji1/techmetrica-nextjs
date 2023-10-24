@@ -1,0 +1,19 @@
+.HomePageTwo {
+    height: calc(100vh - var(--footer-height));
+}
+
+.HomePageTwo__title {
+    color: #fff;
+    margin-top: 60px;
+    margin-left: 23px;
+}
+
+.HomePageTwo__game-area {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    column-gap: 54px;
+    flex-grow: 1;
+}
