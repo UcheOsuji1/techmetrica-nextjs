@@ -13,7 +13,7 @@ export enum Games {
   DRONES = 'DRONES',
 }
 
-function SmallGameCard({ src, alt }: SmallGameCardProps) {
+export default function SmallGameCard({ src, alt }: SmallGameCardProps) {
   return (
     <Image
       className="hover:brightness-125 hover:translate-y-[-20px]"
@@ -24,5 +24,3 @@ function SmallGameCard({ src, alt }: SmallGameCardProps) {
     />
   );
 }
-
-export default SmallGameCard;
