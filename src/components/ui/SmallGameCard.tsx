@@ -10,20 +10,18 @@ interface SmallGameCardProps {
 export enum Games {
   TRYBUY = 'TryBuy',
   SENSIBOT = 'SensiBot',
-  DRONES = 'Drones',
+  DRONES = 'DRONES',
 }
 
 function SmallGameCard({ src, alt }: SmallGameCardProps) {
   return (
-    <Link className="p-2" href={'/'}>
-      <Image
-        className="hover:brightness-125 hover:translate-y-[-20px]"
-        src={src}
-        alt={alt}
-        width={400}
-        height={400}
-      />
-    </Link>
+    <Image
+      className="hover:brightness-125 hover:translate-y-[-20px]"
+      src={src}
+      alt={alt}
+      width={400}
+      height={400}
+    />
   );
 }
 
