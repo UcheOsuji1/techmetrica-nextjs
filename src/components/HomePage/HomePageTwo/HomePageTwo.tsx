@@ -1,6 +1,10 @@
 import React from 'react';
 import SmallGameCard from '@/components/ui/SmallGameCard';
 import { Games } from '@/components/ui/SmallGameCard';
+import { Roboto_Slab, Raleway } from 'next/font/google';
+
+const roboto_slab = Roboto_Slab({ subsets: ['latin'] });
+
 function HomePageTwo() {
   return (
     <section className="h-screen bg-cream flex flex-col">
@@ -11,7 +15,9 @@ function HomePageTwo() {
           </p>
         </div>
         <div className="bg-techmetrica-red h-fit w-1/3 p-8 mt-5 -skew-x-12 inset-x-2 relative">
-          <p className="flex ml-auto mr-auto justify-center skew-x-12 text-2xl font-bold">
+          <p
+            className={`flex ml-auto mr-auto justify-center skew-x-12 text-2xl font-bold ${roboto_slab.className}`}
+          >
             Pick A Game to Get Started
           </p>
         </div>
