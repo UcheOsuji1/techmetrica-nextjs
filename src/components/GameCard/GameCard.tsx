@@ -54,7 +54,7 @@ export default function GameCard({ src, alt, size }: GameCardProps) {
   
   return (
     <Image
-      className="hover:brightness-125 hover:translate-y-[-20px] hover:cursor-pointer transition-all"
+      className="hover:brightness-125 hover:translate-y-[-20px] hover:cursor-pointer transition-all select-none"
       src={src}
       alt={alt}
       width={selectedSize.width}
