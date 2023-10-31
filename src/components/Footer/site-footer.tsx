@@ -2,6 +2,7 @@ import { siteConfig } from '@/config/site';
 import FAQ from '../FaqAccordion/faq-accordion';
 import Link from 'next/link';
 import { TwitterLogoIcon, LinkedInLogoIcon } from '@radix-ui/react-icons';
+import { Facebook } from 'lucide-react'
 
 export function SiteFooter() {
   return (
@@ -29,6 +30,14 @@ export function SiteFooter() {
               className="flex items-center"
             >
               <LinkedInLogoIcon className="w-6 h-6 m-2 fill-current" />
+            </Link>
+            <Link
+              href="https://www.facebook.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center"
+            >
+              <Facebook className="w-6 h-6 m-2 fill-current"/>
             </Link>
           </div>
           <p className="flex justify-end"> Leave feedback-Legal</p>
