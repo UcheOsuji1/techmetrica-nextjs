@@ -1,5 +1,5 @@
-import HomePageOne from '@/components/HomePage/HomePageOne/HomePageOne';
-import HomePageTwo from '@/components/HomePage/HomePageTwo/HomePageTwo';
+import HomePageOne from '@/components/home-page/home-page-one/home-page-one';
+import HomePageTwo from '@/components/home-page/home-page-two/home-page-two';
 
 export default function Home() {
   return (

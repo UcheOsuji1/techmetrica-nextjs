@@ -1,17 +1,17 @@
 'use client';
 
-import './DroneDecisionsGame.css';
+import './drone-decisions-game.css';
 import { Strike, StrikeSmall, NoStrike, NoStrikeSmall } from './assets/images';
 import { FC, useEffect, useRef, useState } from 'react';
-import ConsentFormPage from './ConsentFormPage/ConsentFormPage';
-import Card from './Card/Card';
+import ConsentFormPage from './consent-form-page/consent-form-page';
+import Card from './card/card';
 
 import { Button } from '@/components/ui/button';
 import MapImageArray from './assets/maps';
 // import { useNavigate } from 'react-router-dom';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
-import OrangeButton from './OrangeButton/OrangeButton';
+import OrangeButton from './orange-button/orange-button';
 interface FinalData {
   data: any[];
 }

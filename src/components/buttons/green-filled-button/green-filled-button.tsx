@@ -1,5 +1,5 @@
-import "../ButtonStyles.css"
-import "./GreenFilledButton.css";
+import "../button-styles.css"
+import "./green-filled-button.css";
 import Link from "next/link";
 import { Raleway } from 'next/font/google';
 

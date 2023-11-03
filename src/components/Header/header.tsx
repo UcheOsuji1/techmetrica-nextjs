@@ -9,7 +9,7 @@
 import './header.css';
 import Link from 'next/link';
 import { Roboto_Slab, Raleway } from 'next/font/google';
-import SignupButton from '../Buttons/SignupButton/SignupButton';
+import SignupButton from '../buttons/signup-button/signup-button';
 
 const roboto_slab = Roboto_Slab({ subsets: ['latin'] });
 const raleway = Raleway({ subsets: ['latin'] });

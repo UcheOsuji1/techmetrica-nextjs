@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import Title from '../Title/Title';
+import Title from '../title/title';
 import './Card.css';
 import { FC, useEffect, useState } from 'react';
 
