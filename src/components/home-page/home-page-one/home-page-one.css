@@ -39,7 +39,24 @@
     line-height: 48.3px;
 }
 
-.left-side__buttons {
+.logged-in-left__progress-bar {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.logged-in-left__stars {
+    width: 86.5%;
+    margin-top: 4px;
+    display: flex;
+    justify-content: end;
+}
+
+.logged-in-left__star {
+    margin-left: 109px;
+}
+
+.guest-left__buttons {
     display: flex;
     column-gap: 20px
 }
@@ -51,10 +68,8 @@
 .left-side__subtext {
     color: #210140;
     text-align: center;
-    font-size: 16px;
     font-style: normal;
     font-weight: 400;
-    line-height: 22.4px;
 }
 
 /* ------------------------------------------------------ */
