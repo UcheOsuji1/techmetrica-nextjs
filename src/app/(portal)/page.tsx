@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <main className="w-full">
       <HomePageOne />
-      <HomePageTwo />
+      <HomePageTwo loggedIn={false} />
     </main>
   );
 }

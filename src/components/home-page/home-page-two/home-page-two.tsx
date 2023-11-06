@@ -1,17 +1,23 @@
 import './home-page-two.css';
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import GameCard from '@/components/game-card/game-card';
 import { Games, Sizes } from '@/components/game-card/game-card';
 import Link from 'next/link';
 import SkewedTitle from '@/components/skewed-title/skewed-title';
 import { FONT_SIZES } from '@/components/skewed-title/skewed-title';
 
-function HomePageTwo() {
+interface HomePageTwoProps {
+  loggedIn: boolean;
+}
+
+function HomePageTwo({ loggedIn = false }: HomePageTwoProps) {
   return (
     <section className="HomePageTwo bg-cream flex flex-col">
       <SkewedTitle
         className="HomePageTwo__title"
-        text="Pick A Game to Get Started"
+        text={
+          loggedIn == false ? 'Pick A Game to Get Started' : "Jump Back In"
+        }
         bg_color="techmetrica-dark-red"
         fg_color="techmetrica-red"
         font_size={FONT_SIZES.LARGE}
