@@ -1,0 +1,10 @@
+.stars-area {
+    width: 86.5%;
+    margin-top: 4px;
+    display: flex;
+    justify-content: end;
+}
+
+.stars-area__star {
+    margin-left: 109px;
+}

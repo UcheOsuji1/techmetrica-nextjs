@@ -1,7 +1,6 @@
 import './home-page-one.css'
 import { Raleway } from 'next/font/google';
-import Star from './svg/star';
-import ProgressBar from './svg/progress-bar';
+import ProgressBar from './progress-bar/progress-bar';
 
 const raleway = Raleway({ subsets: ['latin'] });
 
@@ -23,11 +22,6 @@ export default function LoggedInLeft() {
             </div>
             <div className="logged-in-left__progress-bar">
                 <ProgressBar />
-                <div className="logged-in-left__stars">
-                    <Star className='logged-in-left__star' filled={true} />
-                    <Star className='logged-in-left__star' />
-                    <Star className='logged-in-left__star' />
-                </div>
             </div>
             <span className={`left-side__subtext ${raleway.className} text-[20px] leading-[28px]`}>
                 Play more games to increase your level!
