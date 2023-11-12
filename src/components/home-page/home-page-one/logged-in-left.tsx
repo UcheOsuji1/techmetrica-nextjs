@@ -21,7 +21,7 @@ export default function LoggedInLeft() {
                 </span>
             </div>
             <div className="logged-in-left__progress-bar">
-                <ProgressBar />
+                <ProgressBar progress={0.33} />
             </div>
             <span className={`left-side__subtext ${raleway.className} text-[20px] leading-[28px]`}>
                 Play more games to increase your level!
