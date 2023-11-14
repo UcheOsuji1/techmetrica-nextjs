@@ -1,5 +1,5 @@
-import "../ButtonStyles.css";
-import "./SignupButton.css";
+import "../button-styles.css";
+import "./signup-button.css";
 import Link from 'next/link';
 import { Raleway } from 'next/font/google';
 

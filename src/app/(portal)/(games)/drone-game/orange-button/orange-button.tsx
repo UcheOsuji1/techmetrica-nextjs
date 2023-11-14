@@ -1,5 +1,5 @@
 import { FC } from 'react'
-import './OrangeButton.css'
+import './orange-button.css'
 
 interface OrangeButton {
     children: React.ReactNode,

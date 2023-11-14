@@ -8,9 +8,9 @@ interface GameCardProps {
 }
 
 export enum Games {
-  TRYBUY = 'TryBuy',
-  SENSIBOT = 'SensiBot',
-  DRONES = 'DRONES',
+  TRYBUY = 'try-buy',
+  SENSIBOT = 'sensi-bot',
+  DRONES = 'drones',
 }
 
 export enum Sizes {

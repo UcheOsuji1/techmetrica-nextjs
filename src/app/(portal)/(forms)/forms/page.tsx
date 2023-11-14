@@ -1,5 +1,5 @@
 import { Separator } from '@/components/ui/separator';
-import { DemographicForm } from '@/components/Form/form';
+import { DemographicForm } from '@/components/form/form';
 
 const Forms = () => {
   return (

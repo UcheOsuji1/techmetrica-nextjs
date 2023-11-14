@@ -1,4 +1,4 @@
-import "./SkewedTitle.css"
+import "./skewed-title.css"
 import { Roboto_Slab } from 'next/font/google';
 const roboto_slab = Roboto_Slab({ subsets: ['latin'] });
 

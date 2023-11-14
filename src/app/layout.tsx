@@ -1,7 +1,8 @@
-import { ModeToggle } from '@/components/Header/mode-toggle';
-import { SiteFooter } from '@/components/Footer/site-footer';
-import { Header } from '@/components/Header/header';
+import { ModeToggle } from '@/components/header/mode-toggle';
+import { SiteFooter } from '@/components/footer/footer';
+import { Header } from '@/components/header/header';
 import { ThemeProvider } from '@/components/theme-provider';
+import { AuthProvider } from '../lib/contexts/AuthContext'
 import { siteConfig } from '@/config/site';
 import '@/styles/globals.css';
 import type { Metadata } from 'next';
@@ -68,18 +69,20 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <div className="relative flex min-h-screen px-120 flex-col">
-            <Header />
-            <div className="flex-1">{children}</div>
-            <SiteFooter />
-          </div>
-        </ThemeProvider>
+        <AuthProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+            >
+            <div className="relative flex min-h-screen px-120 flex-col">
+              <Header />
+              <div className="flex-1">{children}</div>
+              <SiteFooter />
+            </div>
+          </ThemeProvider>
+        </AuthProvider>
       </body>
     </html>
   );

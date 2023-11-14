@@ -10,9 +10,3 @@
   transition: all 0.1s;
   user-select: none;
 }
-
-.Button:hover,
-.Button:focus {
-  transform: translate(8px, -7px);
-  box-shadow: -8px 7px 0px 0px rgb(96, 110, 139);
-}

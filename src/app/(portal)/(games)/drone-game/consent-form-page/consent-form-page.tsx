@@ -1,7 +1,7 @@
-import './ConsentFormPage.css';
+import './consent-form-page.css';
 import { FC } from 'react';
-import Title from '../Title/Title';
-import OrangeButton from '../OrangeButton/OrangeButton';
+import Title from '../title/title';
+import OrangeButton from '../orange-button/orange-button';
 import { Button } from '@/components/ui/button';
 
 interface ConsentFormPage {

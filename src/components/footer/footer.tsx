@@ -1,8 +1,8 @@
 import { siteConfig } from '@/config/site';
-import FAQ from '../FaqAccordion/faq-accordion';
+import FAQ from '../faq-accordion/faq-accordion';
 import Link from 'next/link';
 import { TwitterLogoIcon, LinkedInLogoIcon } from '@radix-ui/react-icons';
-import { Facebook } from 'lucide-react'
+import { Facebook } from 'lucide-react';
 
 export function SiteFooter() {
   return (
@@ -37,7 +37,7 @@ export function SiteFooter() {
               rel="noopener noreferrer"
               className="flex items-center"
             >
-              <Facebook className="w-6 h-6 m-2 fill-current"/>
+              <Facebook className="w-6 h-6 m-2 fill-current" />
             </Link>
           </div>
           <p className="flex justify-end"> Leave feedback-Legal</p>
