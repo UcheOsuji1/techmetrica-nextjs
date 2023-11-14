@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Roboto_Slab, Raleway } from 'next/font/google';
 import SignupButton from '../buttons/signup-button/signup-button';
 import { useAuth } from '../../lib/contexts/AuthContext'
+import ProfilePicture from './profile-picture/profile-picture';
 
 const roboto_slab = Roboto_Slab({ subsets: ['latin'] });
 const raleway = Raleway({ subsets: ['latin'] });
@@ -30,10 +31,16 @@ export function Header() {
             <Link href="/contact" className="navlinks__link">
               <span className={`${nav_link_font}`}>Contact</span>
             </Link>
-            <Link href="/sign-in" className="navlinks__link">
-              <span className={`${nav_link_font}`}>Sign In</span>
-            </Link>
-            <SignupButton />
+            {isLoggedIn ?
+              <ProfilePicture />
+              :
+              <>
+                <Link href="/sign-in" className="navlinks__link">
+                  <span className={`${nav_link_font}`}>Sign In</span>
+                </Link>
+                <SignupButton />
+              </>
+            }
           </div>
         </div>
       </nav>
