@@ -1,22 +1,18 @@
-// import { siteConfig } from '@/config/site';
-// import { cn } from '@/lib/utils';
-// import { CommandMenu } from '@/components/command-menu';
-// import { Icons } from '@/components/icons';
-// import { MobileNav } from '@/components/mobile-nav';
-// import { ModeToggle } from '@/components/mode-toggle';
-// import { buttonVariants } from '@/components/ui/button';
+"use client"
 
 import './header.css';
 import Link from 'next/link';
 import { Roboto_Slab, Raleway } from 'next/font/google';
 import SignupButton from '../buttons/signup-button/signup-button';
+import { useAuth } from '../../lib/contexts/AuthContext'
 
 const roboto_slab = Roboto_Slab({ subsets: ['latin'] });
 const raleway = Raleway({ subsets: ['latin'] });
-
 const nav_link_font = `${raleway.className}`;
 
 export function Header() {
+  const { isLoggedIn } = useAuth();
+
   return (
     <header>
       <nav className="header bg-white-500 py-4 px-[120px]">
