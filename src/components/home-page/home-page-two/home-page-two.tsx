@@ -7,7 +7,7 @@ import { Games, Sizes } from '@/components/game-card/game-card';
 import Link from 'next/link';
 import SkewedTitle from '@/components/skewed-title/skewed-title';
 import { FONT_SIZES } from '@/components/skewed-title/skewed-title';
-import { useAuth } from '@/lib/contexts/AuthContext';
+import { useAuth } from '../../../hooks/AuthContext';
 
 function HomePageTwo() {
   const { isLoggedIn } = useAuth()
