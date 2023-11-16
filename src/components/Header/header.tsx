@@ -3,7 +3,7 @@
 import './header.css';
 import Link from 'next/link';
 import { Roboto_Slab, Raleway } from 'next/font/google';
-import SignupButton from '../buttons/signup-button/signup-button';
+import OrangeUnfilledButton from '../buttons/orange-unfilled-button/orange-unfilled-button';
 import { useAuth } from '../../hooks/AuthContext';
 import ProfilePicture from './profile-picture/profile-picture';
 
@@ -38,7 +38,7 @@ export function Header() {
                 <Link href="/sign-in" className="navlinks__link">
                   <span className={`${nav_link_font}`}>Sign In</span>
                 </Link>
-                <SignupButton />
+                <OrangeUnfilledButton link='/sign-up'>Sign Up</OrangeUnfilledButton>
               </>
             )}
           </div>
