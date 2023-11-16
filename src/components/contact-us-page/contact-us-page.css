@@ -1,0 +1,10 @@
+.ContactUs {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.ContactUs__name-area {
+    display: flex;
+    flex-direction: row;
+}

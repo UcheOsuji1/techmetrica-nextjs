@@ -1,3 +1,4 @@
+import OrangeUnfilledButton from "../buttons/orange-unfilled-button/orange-unfilled-button"
 import "./contact-us-page.css"
 import Image from 'next/image'
 
@@ -5,8 +6,8 @@ export default function ContactUs() {
     return (
         <div className="ContactUs">
             <div className="left-half">
-                <h2 className="ContactUs__title"></h2>
-                <div className="ContactUs__description"></div>
+                <h2 className="ContactUs__title">Contact Us</h2>
+                <div className="ContactUs__description">Reach out and engage.</div>
                 <Image
                     src=""
                     alt=""
@@ -16,12 +17,12 @@ export default function ContactUs() {
             </div>
             <section className="right-half">
                 <div className="ContactUs__name-area">
-                    <div className="ContactUs__first-name"></div>
-                    <div className="ContactUs__last-name"></div>
+                    <div className="ContactUs__first-name">First Name</div>
+                    <div className="ContactUs__last-name">Last Name</div>
                 </div>
-                <div className="ContactUs__email"></div>
-                <div className="ContactUs__message"></div>
-                <button className="ContactUs__submit"></button>
+                <div className="ContactUs__email">Email</div>
+                <div className="ContactUs__message">Message</div>
+                <OrangeUnfilledButton className="ContactUs__submit">Submit</OrangeUnfilledButton>
             </section>
         </div>
     )
