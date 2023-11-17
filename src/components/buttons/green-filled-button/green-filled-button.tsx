@@ -1,13 +1,13 @@
 import "./green-filled-button.css";
-import Link from "next/link";
 import { Raleway } from 'next/font/google';
+import Button from '../button'
 
 const raleway = Raleway({ subsets: ['latin'] });
 
-export default function GreenFilledButton({ children="", className = "", link='/' }) {
+export default function GreenFilledButton({ children="", className = "", link='#' }) {
     return (
-        <Link href={link} className={`GreenFilledButton ${className} ${raleway.className}`}>
+        <Button className={`GreenFilledButton ${className} ${raleway.className}`} link={link}>
             {children}
-        </Link>
+        </Button>
     )
 }
