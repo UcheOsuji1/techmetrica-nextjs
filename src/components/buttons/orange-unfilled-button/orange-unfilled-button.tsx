@@ -4,9 +4,9 @@ import { Raleway } from 'next/font/google';
 
 const raleway = Raleway({ subsets: ['latin'] });
 
-export default function OrangeUnfilledButton({ children="", className = '', link = '/' }) {
+export default function OrangeUnfilledButton({ children="", className = '', link = '#', type='' }) {
   return (
-    <Link href={link}className={`OrangeUnfilledButton ${className} ${raleway.className}`}>
+    <Link href={link} className={`OrangeUnfilledButton ${className} ${raleway.className}`} type={type}>
       {children}
     </Link>
   );
