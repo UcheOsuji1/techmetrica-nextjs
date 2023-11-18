@@ -1,10 +1,47 @@
 .ContactUs {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: space-around;
+}
+
+.ContactUs__left-half {
+    display: flex;
+    flex-direction: column;
+}
+
+.ContactUs__title {
+    font-size: 55px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.ContactUs__subtitle {
+    font-size: 35px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 33px 0px 95px 10px;
+}
+
+.ContactUs__form {
+    display: flex;
+    flex-direction: column;
+    row-gap: 28px;
 }
 
 .ContactUs__name-area {
     display: flex;
     flex-direction: row;
+    column-gap: 20px;
+}
+
+.ContactUs__message textarea {
+    height: 192px;
+    max-height: 300px;
+}
+
+.ContactUs__submit {
+    width: 107px;
+    height: 50px;
 }

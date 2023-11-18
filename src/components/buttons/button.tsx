@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import ButtonProps from './button.types';
-import { Button as NextButton } from '@/components/ui/button';
 
 const Button: React.FC<ButtonProps> = ({
   children,
@@ -24,3 +23,4 @@ const Button: React.FC<ButtonProps> = ({
 };
 
 export default Button;
+ 

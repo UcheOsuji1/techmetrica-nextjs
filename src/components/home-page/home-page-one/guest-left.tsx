@@ -1,8 +1,8 @@
 import './home-page-one.css';
 import OrangeUnfilledButton from '@/components/buttons/orange-unfilled-button/orange-unfilled-button';
 import GreenFilledButton from '@/components/buttons/green-filled-button/green-filled-button';
-import { Raleway } from 'next/font/google';
 
+import { Raleway } from 'next/font/google';
 const raleway = Raleway({ subsets: ['latin'] });
 
 export default function GuestLeft() {
