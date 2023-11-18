@@ -1,20 +1,26 @@
-import Link from "next/link";
+import Link from 'next/link';
+import ButtonProps from './button.types';
+import { Button as NextButton } from '@/components/ui/button';
 
-interface ButtonProps {
-    children?: React.ReactNode;
-    className?: string;
-    link?: string;
-    type?: "button" | "submit" | "reset" | undefined;
-}
-
-const Button: React.FC<ButtonProps> = ({ children, className, link='#', type }) => {
-    return (
-        <button type={type}>
-            <Link href={link} className={`Button ${className}`}>
-                {children}
-            </Link>
+const Button: React.FC<ButtonProps> = ({
+  children,
+  className,
+  link = '#',
+  type = undefined,
+}) => {
+  return (
+    <>
+      {type === undefined ?
+        <Link href={link} className={`Button ${className}`} passHref>
+          {children}
+        </Link>
+        :
+        <button type={type} className={`Button ${className}`}>
+          {children}
         </button>
-    )
-}
+      }
+    </>
+  );
+};
 
 export default Button;
