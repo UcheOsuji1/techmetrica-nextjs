@@ -74,8 +74,8 @@ export default function ContactUs() {
                 control={form.control}
                 name="firstName"
                 render={({ field }) => (
-                  <FormItem className="firstName">
-                    <FormLabel>First Name</FormLabel>
+                  <FormItem className="ContactUs__firstName">
+                    <FormLabel className={raleway.className}>First Name</FormLabel>
                     <FormControl>
                       <Input placeholder="" {...field} />
                     </FormControl>
@@ -87,8 +87,8 @@ export default function ContactUs() {
                 control={form.control}
                 name="lastName"
                 render={({ field }) => (
-                  <FormItem className="lastName">
-                    <FormLabel>Last Name</FormLabel>
+                  <FormItem className="ContactUs__lastName">
+                    <FormLabel className={raleway.className}>Last Name</FormLabel>
                     <FormControl>
                       <Input placeholder="" {...field} />
                     </FormControl>
@@ -102,7 +102,7 @@ export default function ContactUs() {
               name="email"
               render={({ field }) => (
                 <FormItem className="ContactUs__email">
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel className={raleway.className}>Email</FormLabel>
                   <FormControl>
                     <Input placeholder="" {...field} />
                   </FormControl>
@@ -115,7 +115,7 @@ export default function ContactUs() {
               name="message"
               render={({ field }) => (
                 <FormItem className="ContactUs__message">
-                  <FormLabel>Message</FormLabel>
+                  <FormLabel className={raleway.className}>Message</FormLabel>
                   <FormControl>
                     <Textarea placeholder="" {...field} />
                   </FormControl>
