@@ -45,7 +45,15 @@
     font-size: 20px;
     font-style: normal;
     font-weight: 400;
-    line-height: 140%; /* 28px */
+    line-height: 28px;
+}
+
+.ContactUs__asterisk {
+    display: inline-block;
+    color: #ff0000;
+    font-size: 30px;
+    line-height: 0px;
+    transform: translateY(5px);
 }
 
 .ContactUs__name-area {
