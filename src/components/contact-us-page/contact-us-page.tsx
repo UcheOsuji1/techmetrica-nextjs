@@ -75,7 +75,7 @@ export default function ContactUs() {
                 name="firstName"
                 render={({ field }) => (
                   <FormItem className="ContactUs__firstName">
-                    <FormLabel className={raleway.className}><span className="ContactUs__asterisk">*</span>First Name</FormLabel>
+                    <FormLabel className={raleway.className}>First Name<span className="ContactUs__asterisk">*</span></FormLabel>
                     <FormControl>
                       <Input placeholder="" {...field} />
                     </FormControl>
@@ -88,7 +88,7 @@ export default function ContactUs() {
                 name="lastName"
                 render={({ field }) => (
                   <FormItem className="ContactUs__lastName">
-                    <FormLabel className={raleway.className}><span className="ContactUs__asterisk">*</span>Last Name</FormLabel>
+                    <FormLabel className={raleway.className}>Last Name<span className="ContactUs__asterisk">*</span></FormLabel>
                     <FormControl>
                       <Input placeholder="" {...field} />
                     </FormControl>
@@ -102,7 +102,7 @@ export default function ContactUs() {
               name="email"
               render={({ field }) => (
                 <FormItem className="ContactUs__email">
-                  <FormLabel className={raleway.className}><span className="ContactUs__asterisk">*</span>Email</FormLabel>
+                  <FormLabel className={raleway.className}>Email<span className="ContactUs__asterisk">*</span></FormLabel>
                   <FormControl>
                     <Input placeholder="" {...field} />
                   </FormControl>
@@ -115,7 +115,7 @@ export default function ContactUs() {
               name="message"
               render={({ field }) => (
                 <FormItem className="ContactUs__message">
-                  <FormLabel className={raleway.className}><span className="ContactUs__asterisk">*</span>Message</FormLabel>
+                  <FormLabel className={raleway.className}>Message<span className="ContactUs__asterisk">*</span></FormLabel>
                   <FormControl>
                     <Textarea placeholder="" {...field} />
                   </FormControl>
