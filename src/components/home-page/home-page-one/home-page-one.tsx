@@ -8,7 +8,7 @@ import { Games, Sizes } from '@/components/game-card/game-card';
 import Link from 'next/link';
 import LoggedInLeft from './logged-in-left';
 import GuestLeft from './guest-left';
-import { useAuth } from '@/lib/contexts/AuthContext';
+import { useAuth } from '../../../hooks/AuthContext';
 
 export default function HomePageOne() {
   const { isLoggedIn } = useAuth()

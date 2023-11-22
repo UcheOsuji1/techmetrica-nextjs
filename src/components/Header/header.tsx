@@ -1,10 +1,10 @@
-"use client"
+'use client';
 
 import './header.css';
 import Link from 'next/link';
 import { Roboto_Slab, Raleway } from 'next/font/google';
-import SignupButton from '../buttons/signup-button/signup-button';
-import { useAuth } from '../../lib/contexts/AuthContext'
+import OrangeUnfilledButton from '../buttons/orange-unfilled-button/orange-unfilled-button';
+import { useAuth } from '../../hooks/AuthContext';
 import ProfilePicture from './profile-picture/profile-picture';
 
 const roboto_slab = Roboto_Slab({ subsets: ['latin'] });
@@ -31,16 +31,16 @@ export function Header() {
             <Link href="/contact" className="navlinks__link">
               <span className={`${nav_link_font}`}>Contact</span>
             </Link>
-            {isLoggedIn ?
+            {isLoggedIn ? (
               <ProfilePicture />
-              :
+            ) : (
               <>
                 <Link href="/sign-in" className="navlinks__link">
                   <span className={`${nav_link_font}`}>Sign In</span>
                 </Link>
-                <SignupButton />
+                <OrangeUnfilledButton link='/sign-up'>Sign Up</OrangeUnfilledButton>
               </>
-            }
+            )}
           </div>
         </div>
       </nav>

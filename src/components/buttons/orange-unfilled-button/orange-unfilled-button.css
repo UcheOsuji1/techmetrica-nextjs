@@ -1,0 +1,28 @@
+.OrangeUnfilledButton {
+    border: solid 4px #d63335;
+
+    color: #d63335;
+    font-size: 18px;
+    font-weight: 600;
+
+    padding: 12px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  
+    border-radius: 3px;
+  
+    font-style: normal;
+    transition: all 0.1s;
+    user-select: none;
+}
+
+.OrangeUnfilledButton:hover {
+    box-shadow: -8px 7px 0px 0px rgb(178, 41, 43);
+    transform: translate(8px, -7px);
+}
+
+.OrangeUnfilledButton:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+}

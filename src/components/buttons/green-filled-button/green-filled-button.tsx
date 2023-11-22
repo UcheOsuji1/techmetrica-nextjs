@@ -1,14 +1,25 @@
-import "../button-styles.css"
-import "./green-filled-button.css";
-import Link from "next/link";
+import './green-filled-button.css';
 import { Raleway } from 'next/font/google';
+import Button from '../button';
+import ButtonProps from '../button.types';
 
 const raleway = Raleway({ subsets: ['latin'] });
 
-export default function GreenFilledButton({ className = "", text = "", link='/' }) {
-    return (
-        <Link href={link} className={`GreenFilledButton Button ${className} ${raleway.className}`}>
-            <span>{text}</span>
-        </Link>
-    )
-}
+const GreenFilledButton: React.FC<ButtonProps> = ({
+  children,
+  className,
+  link = '#',
+  type,
+}) => {
+  return (
+    <Button
+      className={`GreenFilledButton ${className} ${raleway.className}`}
+      link={link}
+      type={type}
+    >
+      {children}
+    </Button>
+  );
+};
+
+export default GreenFilledButton;
