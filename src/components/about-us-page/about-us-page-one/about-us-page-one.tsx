@@ -1,7 +1,9 @@
 import './about-us-page-one.css';
 import { Raleway } from 'next/font/google';
-const raleway = Raleway({ subsets: ['latin'] });
 import Image from 'next/image';
+
+const raleway = Raleway({ subsets: ['latin'] });
+
 
 export default function AboutUsOne() {
   return (
