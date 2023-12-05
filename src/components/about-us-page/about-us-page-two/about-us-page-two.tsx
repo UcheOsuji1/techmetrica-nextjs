@@ -18,7 +18,7 @@ export default function AboutUsTwo() {
         bg_color="techmetrica-dark-red"
         font_size={FONT_SIZES.LARGE}
       />
-      <div className="flex flex-row justify-around p-44">
+      <div className="flex flex-row justify-around items-center h-full px-44 translate-y-[-7%]">
         <div className={'w-[373px]'}>
           <Image
             src="/assets/images/Values1.png"
