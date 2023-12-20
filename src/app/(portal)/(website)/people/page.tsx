@@ -52,16 +52,23 @@ const raleway = Raleway({ subsets: ['latin'] });
 const People = () => {
   return (
     <div className="flex flex-col justify-around w-screen">
-      <h1 className={`text-black ${raleway.className} font-bold md:text-6xl text-4xl p-6 mt-10 md:ml-[150px]`}> Our Team </h1>
-      {people.map((person, index) => (
-        <PeopleCard
-          key={index}
-          firstName={person.name.split(' ')[0]}
-          lastName={person.name.split(' ')[1]}
-          title={person.title}
-          image={person.image}
-        />
-      ))}
+      <h1
+        className={`text-black ${raleway.className} font-bold md:text-6xl text-4xl p-6 mt-10 md:ml-[150px]`}
+      >
+        {' '}
+        Our Team{' '}
+      </h1>
+      <div className="flex flex-wrap">
+        {people.map((person, index) => (
+          <PeopleCard
+            key={index}
+            firstName={person.name.split(' ')[0]}
+            lastName={person.name.split(' ')[1]}
+            title={person.title}
+            image={person.image}
+          />
+        ))}
+      </div>
     </div>
   );
 };
