@@ -31,7 +31,7 @@ function HomePageTwo() {
             size={Sizes.SMALL}
           />
         </Link>
-        <Link href={'/'}>
+        <Link href={'/robot-game'}>
           <GameCard
             src={`/images/${Games.SENSIBOT}.png`}
             alt={Games.SENSIBOT}

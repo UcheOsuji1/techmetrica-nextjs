@@ -1,0 +1,65 @@
+p {
+  font-size: inherit;
+  text-align: inherit;
+}
+
+.ConsentFormPage {
+  text-align: center;
+  background-color: rgb(255, 255, 255);
+  border-radius: 8px;
+  padding: 20px 20px 20px 20px;
+  margin-left: 20%;
+  margin-right: 20%;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.7em;
+}
+
+#consent-form-content {
+  font-size: 16px;
+  font-family: arial, helvetica, sans-serif;
+}
+
+#consent-form-content h2,
+#consent-form-content h3 {
+  margin: 0;
+  font-size: inherit;
+}
+
+#consent-form-content p {
+  margin: 0;
+  padding: 0;
+}
+
+.text-group {
+  margin-bottom: 28px;
+}
+
+#top-half {
+  text-align: center;
+}
+
+#research-team {
+  display: flex;
+  flex-direction: column;
+}
+
+#bottom-half {
+  text-align: left;
+}
+
+#procedures p {
+  display: flex;
+  flex-direction: column;
+}
+
+#benefits .flex-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ConsentFormPage .consent-button {
+  display: inline-block;
+  font-size: inherit;
+  padding: 16px 50px;
+}
