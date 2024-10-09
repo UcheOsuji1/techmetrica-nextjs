@@ -27,29 +27,6 @@ type dataT = {
 type robotState = {
   [key in typeof robotImages[number]['key']]: dataT[]
 }
-type DroneDecisionsGame = {
-  onFinish?: (finalData: FinalData) => void;
-};
-
-const RELATION = ['allied', 'neutral', 'rival'];
-const REGION = [
-  'North America',
-  'South America',
-  'Europe',
-  'Africa',
-  'Central Asia',
-  'East Asia',
-  'the Middle East',
-];
-const CONFIDENCE = [
-  5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95,
-];
-const SIZE = ['large', 'medium-sized', 'small'];
-const QUESTION_INTERVAL = 20;
-
-const randomRange = (min: number, max: number) => {
-  return Math.floor(Math.random() * (max - min) + min);
-};
 
 const Robots: any = ({onFinish = (finalData: FinalData) => {} }) => {
   //   const navigate = useNavigate();
@@ -119,6 +96,7 @@ const Robots: any = ({onFinish = (finalData: FinalData) => {} }) => {
     if(selectedPic === robotImages[robotIndex].data[index]) return true
     return false
   }
+
   const elements = [
       <ConsentFormPage key={0} onConsentButtonClick={incrementElement} />,
     // pictures
@@ -221,10 +199,6 @@ const Robots: any = ({onFinish = (finalData: FinalData) => {} }) => {
       </Card>,
     ]
   ;
-
-  // useEffect(() => {
-  //   generateNewVariables();
-  // }, [questionNumber]);
 
   return <div className="robotsGame">{elements[currentElementIndex]}</div>;
 };
