@@ -130,7 +130,7 @@ const Robots: any = ({onFinish = (finalData: FinalData) => {} }) => {
         <div className={styles.robotGameContainer}>
           <div className={styles.robotGameWrapper}>
 
-            <div className={cn(styles.robotWrapper, checkIsSelected(0) && styles.selected )}>
+            <div className={cn(styles.robotWrapper, checkIsSelected(0) && styles.selected )} onClick={() => handleClickRobot(0)}>
               <img
                 onClick={() => handleClickRobot(0)}
                 className={styles.robot}
@@ -138,7 +138,7 @@ const Robots: any = ({onFinish = (finalData: FinalData) => {} }) => {
                 alt="robot"
               />
             </div>
-            <div className={cn(styles.robotWrapper, checkIsSelected(1) && styles.selected )}>
+            <div className={cn(styles.robotWrapper, checkIsSelected(1) && styles.selected )} onClick={() => handleClickRobot(1)}>
               <img
                 onClick={() => handleClickRobot(1)}
                 className={styles.robot}
