@@ -30,12 +30,30 @@ type robotState = {
 
 const Robots: any = ({onFinish = (finalData: FinalData) => {} }) => {
   //   const navigate = useNavigate();
+
   const router = useRouter();
   const [currentElementIndex, setCurrentElementIndex] = useState(0);
 
   const [data, setData] = useState<robotState>({});
   const [robotIndex, setRobotIndex] = useState<number>(0);
 
+  const [timer, setTimer] = useState(60);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTimer(prevTimer => {
+      if (prevTimer > 0) {
+        return prevTimer - 1;
+      } else {
+        gameCardClick("forward");
+        // Reset timer for the next question
+        return 60;
+      }
+      });
+    }, 1000);
+    
+    return () => clearInterval(interval);
+  }, []);
 
   const gameCardClick = (option: string) => {
 
