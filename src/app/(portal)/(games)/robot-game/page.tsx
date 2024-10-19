@@ -1,11 +1,11 @@
 'use client';
 
 import styles from './robot-game.module.css';
-import { cn } from "@/lib/utils";
-import { map } from "zod";
+import { cn } from '@/lib/utils';
+import { map } from 'zod';
 import { NoStrike, NoStrikeSmall } from './assets/images';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
-import robotImages from "./assets/robots.ts";
+import robotImages from './assets/robots.ts';
 import ConsentFormPage from './consent-form-page/consent-form-page';
 import Card from './card/card';
 
@@ -16,41 +16,75 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import OrangeButton from './orange-button/orange-button';
 
+import Timer from '@/components/clickTimer/clickTimer'; //--"@" means root directory "." means current directory
+//did not need to specify the file extension.
+
 interface FinalData {
   data: any[];
 }
 
 type dataT = {
-  selected: boolean,
-  photo: string
+  selected: boolean;
+  photo: string;
 };
 type robotState = {
-  [key in typeof robotImages[number]['key']]: dataT[]
-}
+  [key in (typeof robotImages)[number]['key']]: dataT[];
+};
 
-const Robots: any = ({onFinish = (finalData: FinalData) => {} }) => {
+const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
+  //--this entire Robots variable, which is a function, is the entire component.
+  //--
+
   //   const navigate = useNavigate();
   const router = useRouter();
   const [currentElementIndex, setCurrentElementIndex] = useState(0);
 
-  const [data, setData] = useState<robotState>({});
-  const [robotIndex, setRobotIndex] = useState<number>(0);
+  const [data, setData] = useState<robotState>({}); //
+  const [robotIndex, setRobotIndex] = useState<number>(0); //
 
+  //----------//
+  const [imagesLoaded, setImagesLoaded] = useState(false); //--state that represents if BOTH images are loaded or not.
+  const [loadedCount, setLoadedCount] = useState(0); //--this will keep track of how many of the robot images have loaded. Will run code only if both images have loaded.
 
-  const gameCardClick = (option: string) => {
-
-    if (option === 'forward') {
-      if (robotIndex + 1 >= robotImages.length && data[robotImages[robotIndex]?.key]) {
-        incrementElement()
-        return
-      }
-      if(data[robotImages[robotIndex]?.key]) setRobotIndex(prev => prev + 1);
-    } else {
-      if (!robotIndex) return
-      setRobotIndex(prev => prev - 1);
-    }
+  const whenImageLoads = () => {
+    //--when an image finishes loading, update the loadedCount state by incrementing it by 1.
+    setLoadedCount((currentCount) => currentCount + 1);
   };
 
+  useEffect(() => {
+    if (loadedCount === 2) {
+      setImagesLoaded(true);
+    }
+  }, [loadedCount]);
+  //----------//
+  const [resetTimer, setResetTimer] = useState(false); //++
+  //----------//
+
+  //----------//
+
+  const gameCardClick = (option: string) => {
+    if (option === 'forward') {
+      if (
+        robotIndex + 1 >= robotImages.length &&
+        data[robotImages[robotIndex]?.key]
+      ) {
+        incrementElement();
+        return;
+      }
+      if (data[robotImages[robotIndex]?.key]) {
+        //--move onto the next pair of robot images
+        setRobotIndex((prev) => prev + 1);
+        setResetTimer(true); //++
+
+        // setTimeout(() => { //check if this code is necessary
+        //   setResetTimer(false);
+        // }, 0);
+      }
+    } else {
+      if (!robotIndex) return;
+      setRobotIndex((prev) => prev - 1); //--go back to the previous pair of robot images.
+    }
+  };
 
   const finish = () => {
     onFinish({
@@ -63,6 +97,7 @@ const Robots: any = ({onFinish = (finalData: FinalData) => {} }) => {
     if (currentElementIndex <= 0) return;
     let currIndex = currentElementIndex;
     setCurrentElementIndex((current) => {
+      //--Since this is a state setter method, setReact automatically passes currentElementIndex as an argument within the parameter, current.
       currIndex = current;
       return current - 1;
     });
@@ -82,124 +117,164 @@ const Robots: any = ({onFinish = (finalData: FinalData) => {} }) => {
   }
 
   const handleClickRobot = (index) => {
-    const name = robotImages[robotIndex].key
+    const name = robotImages[robotIndex].key;
     setData((state) => ({
       ...state,
-      [name]: robotImages[robotIndex].data
-        .map((photo, i) => ({selected: index === i, photo: photo}))
-    }))
-  }
+      [name]: robotImages[robotIndex].data.map((photo, i) => ({
+        selected: index === i,
+        photo: photo,
+      })),
+    }));
+  };
 
   const checkIsSelected = (index) => {
-    const name = robotImages[robotIndex].key
-    const selectedPic = data[name]?.find((item) => item.selected)?.photo
-    if(selectedPic === robotImages[robotIndex].data[index]) return true
-    return false
-  }
+    const name = robotImages[robotIndex].key;
+    const selectedPic = data[name]?.find((item) => item.selected)?.photo;
+    if (selectedPic === robotImages[robotIndex].data[index]) return true;
+    return false;
+  };
 
   const elements = [
-      <ConsentFormPage key={0} onConsentButtonClick={incrementElement} />,
+    <ConsentFormPage key={0} onConsentButtonClick={incrementElement} />,
     // pictures
-      <Card key={4} className={styles.gameCard} defaultButtons={false}>
-        <h4 className={styles.upperHeader} >Look at the emotion below. Which robot makes you feel that emotion more?</h4>
-        <h3 className={styles.robotHeader}>
-          {capitalizeFirstLetter(robotImages[robotIndex]?.key)}
-        </h3>
-        <div className={styles.robotGameContainer}>
-          <div className={styles.robotGameWrapper}>
-
-            <div className={cn(styles.robotWrapper, checkIsSelected(0) && styles.selected )} onClick={() => handleClickRobot(0)}>
-              <img
-                onClick={() => handleClickRobot(0)}
-                className={styles.robot}
-                src={robotImages[robotIndex].data[0].toString()}
-                alt="robot"
-              />
-            </div>
-            <div className={cn(styles.robotWrapper, checkIsSelected(1) && styles.selected )} onClick={() => handleClickRobot(1)}>
-              <img
-                onClick={() => handleClickRobot(1)}
-                className={styles.robot}
-                src={robotImages[robotIndex].data[1].toString()}
-                alt="robot"
-              />
-            </div>
+    <Card key={4} className={styles.gameCard} defaultButtons={false}>
+      {/* //-- Marco timer component */}
+      {/* //-- <Timer /> */}
+      <h4 className={styles.upperHeader}>
+        Look at the emotion below. Which robot makes you feel that emotion more?
+      </h4>
+      <h3 className={styles.robotHeader}>
+        {capitalizeFirstLetter(robotImages[robotIndex]?.key)}
+      </h3>
+      <div className={styles.robotGameContainer}>
+        <div className={styles.robotGameWrapper}>
+          <div
+            className={cn(
+              styles.robotWrapper,
+              checkIsSelected(0) && styles.selected,
+            )}
+            onClick={() => handleClickRobot(0)}
+          >
+            {/* //-- The img elements below each represent each of the robot image choices for the game */}
+            {/* //-- This is the code where the images are loaded */}
+            <img
+              onLoad={whenImageLoads} //--
+              onClick={() => handleClickRobot(0)}
+              className={styles.robot}
+              src={robotImages[robotIndex].data[0].toString()}
+              alt="robot"
+            />
+          </div>
+          <div
+            className={cn(
+              styles.robotWrapper,
+              checkIsSelected(1) && styles.selected,
+            )}
+            onClick={() => handleClickRobot(1)}
+          >
+            <img
+              onLoad={whenImageLoads} //--
+              onClick={() => handleClickRobot(1)}
+              className={styles.robot}
+              src={robotImages[robotIndex].data[1].toString()}
+              alt="robot"
+            />
           </div>
         </div>
-        {/* here is timer component*/}
+      </div>
+      {/* here is timer component*/}
+      {/* //-- Marco timer component */}
+      <Timer resetOnClick={resetTimer} startOnLoad={imagesLoaded} />
+      {/* //++ */}
 
-        {/*buttons*/}
-        <div className="buttonSection flex justify-between m-5">
+      {/*buttons*/}
+      <div className="buttonSection flex justify-between m-5">
+        <button
+          key="backward"
+          className={cn(styles.gameButton, robotIndex === 0 && styles.disabled)}
+          onClick={() => gameCardClick('backward')}
+        >
+          ←
+        </button>
+        {robotIndex + 1 < robotImages.length ? (
           <button
-            key="backward"
-            className={cn(styles.gameButton, robotIndex === 0 && styles.disabled )}
-            onClick={() => gameCardClick('backward')}
-          >
-            ←
-          </button>
-          {robotIndex + 1 < robotImages.length ? <button
             key="forward"
-            className={cn(styles.gameButton, !data[robotImages[robotIndex]?.key] && styles.disabled)}
+            className={cn(
+              styles.gameButton,
+              !data[robotImages[robotIndex]?.key] && styles.disabled,
+            )}
             onClick={() => gameCardClick('forward')}
           >
             →
-          </button> :
-            <button
-              key="forward"
-              className={cn(styles.gameButton, !data[robotImages[robotIndex]?.key] && styles.disabled )}
-              onClick={() => gameCardClick('forward')}
-            >
-              Submit
-            </button>
-          }
-
-        </div>
-      </Card>,
-      <Card key={5} className={styles.resultPage} defaultButtons={false}>
-        <h2>All Done!</h2>
-        <p>You have successfully saved the day! Here is how you did:</p>
-        <div className={styles.resultPageContent}>
-        {Object.entries(data).map((el) => {
-            return (
-                <div className={styles.robotGameContainer}>
-                  <h4 className={styles.robotHeader}>{el[0]}</h4>
-                  <div className={styles.robotGameWrapper}>
-                    <div className={cn(styles.robotWrapper, el[1][0].selected && styles.selected )}>
-                      <img
-                        className={styles.robot}
-                        src={el[1][0].photo.toString()}
-                        alt="robot"
-                      />
-                    </div>
-                    <div className={cn(styles.robotWrapper, el[1][1].selected && styles.selected )}>
-                      <img
-                        className={styles.robot}
-                        src={el[1][1].photo.toString()}
-                        alt="robot"
-                      />
-                    </div>
-                  </div>
-                </div>
-            )
-          })
-        }
-        </div>
-        <div className={cn(styles.buttonSection, 'flex', 'justify-evenly', 'gap-20')}>
-          <Button onClick={finish}>Home</Button>
-          <Button
-            onClick={() => {
-              decrementElement();
-              setRobotIndex(0)
-              setData({})
-            }}
+          </button>
+        ) : (
+          <button
+            key="forward"
+            className={cn(
+              styles.gameButton,
+              !data[robotImages[robotIndex]?.key] && styles.disabled,
+            )}
+            onClick={() => gameCardClick('forward')}
           >
-            Play Again
-          </Button>
-        </div>
-      </Card>,
-    ]
-  ;
-
+            Submit
+          </button>
+        )}
+      </div>
+    </Card>,
+    <Card key={5} className={styles.resultPage} defaultButtons={false}>
+      <h2>All Done!</h2>
+      <p>You have successfully saved the day! Here is how you did:</p>
+      <div className={styles.resultPageContent}>
+        {Object.entries(data).map((el) => {
+          return (
+            <div className={styles.robotGameContainer}>
+              <h4 className={styles.robotHeader}>{el[0]}</h4>
+              <div className={styles.robotGameWrapper}>
+                <div
+                  className={cn(
+                    styles.robotWrapper,
+                    el[1][0].selected && styles.selected,
+                  )}
+                >
+                  <img
+                    className={styles.robot}
+                    src={el[1][0].photo.toString()}
+                    alt="robot"
+                  />
+                </div>
+                <div
+                  className={cn(
+                    styles.robotWrapper,
+                    el[1][1].selected && styles.selected,
+                  )}
+                >
+                  <img
+                    className={styles.robot}
+                    src={el[1][1].photo.toString()}
+                    alt="robot"
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div
+        className={cn(styles.buttonSection, 'flex', 'justify-evenly', 'gap-20')}
+      >
+        <Button onClick={finish}>Home</Button>
+        <Button
+          onClick={() => {
+            decrementElement();
+            setRobotIndex(0);
+            setData({});
+          }}
+        >
+          Play Again
+        </Button>
+      </div>
+    </Card>,
+  ];
   return <div className="robotsGame">{elements[currentElementIndex]}</div>;
 };
 
