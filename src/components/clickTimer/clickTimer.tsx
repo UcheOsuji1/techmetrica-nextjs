@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 
-function Timer({ startOnLoad, resetOnClick }) {
+function Timer({ startOnLoad }) {
   //--now accepting props from page.tsx
   const [isOn, setOn] = useState(false); //isOn is assigned the current state, setOn is assigned a function that returns the updated state
   const [elapsedTime, setElapsedTime] = useState(0);
@@ -9,22 +9,11 @@ function Timer({ startOnLoad, resetOnClick }) {
 
   useEffect(() => {
     if (startOnLoad) {
-      //--if startOnLoad is true, that means both images have loaded
       start();
-    }
-  }, [startOnLoad]); //--prop
-
-  useEffect(() => {
-    if (resetOnClick) {
+    } else {
       reset();
     }
-  }, [resetOnClick]); //prop
-
-  // useEffect(() => {
-  //   if (formatAfterReset) {
-  //     formatTime();
-  //   }
-  // });
+  }, [startOnLoad]); //--prop
 
   useEffect(() => {
     //useEffect method so the code can run every time a render happens (when the component's state changes)

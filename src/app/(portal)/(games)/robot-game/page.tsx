@@ -54,6 +54,8 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
   useEffect(() => {
     if (loadedCount === 2) {
       setImagesLoaded(true);
+    } else {
+      setImagesLoaded(false);
     }
   }, [loadedCount]);
   //----------//
@@ -75,10 +77,12 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
         //--move onto the next pair of robot images
         setRobotIndex((prev) => prev + 1);
         setResetTimer(true); //++
+        setLoadedCount(0);
 
-        // setTimeout(() => { //check if this code is necessary
-        //   setResetTimer(false);
-        // }, 0);
+        setTimeout(() => {
+          //check if this code is necessary
+          setResetTimer(false);
+        }, 0);
       }
     } else {
       if (!robotIndex) return;
@@ -184,7 +188,7 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
       </div>
       {/* here is timer component*/}
       {/* //-- Marco timer component */}
-      <Timer resetOnClick={resetTimer} startOnLoad={imagesLoaded} />
+      <Timer startOnLoad={imagesLoaded} />
       {/* //++ */}
 
       {/*buttons*/}
