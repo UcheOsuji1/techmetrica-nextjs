@@ -17,7 +17,7 @@ import Image from 'next/image';
 import OrangeButton from './orange-button/orange-button';
 
 import Timer from '@/components/clickTimer/clickTimer'; //--"@" means root directory "." means current directory
-//did not need to specify the file extension.
+//--did not need to specify the file extension.
 
 interface FinalData {
   data: any[];
@@ -46,23 +46,24 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
   const [imagesLoaded, setImagesLoaded] = useState(false); //--state that represents if BOTH images are loaded or not.
   const [loadedCount, setLoadedCount] = useState(0); //--this will keep track of how many of the robot images have loaded. Will run code only if both images have loaded.
 
-  const whenImageLoads = () => {
-    //--when an image finishes loading, update the loadedCount state by incrementing it by 1.
-    setLoadedCount((currentCount) => currentCount + 1);
+  //--the state in this function was not accurately updated
+  // const whenImgLoads = () => {
+  //   //--when an image finishes loading, update the loadedCount state by incrementing it by 1.
+  //   setLoadedCount((currentCount) => currentCount + 1);
+  //   if (loadedCount === 2) { //loadedCount had not been immediately updated yet, even tho setter method was called right before it.
+  //     setImagesLoaded(true);
+  //   }
+  // };
+
+  const whenImgLoads = () => {
+    setLoadedCount((currentCount) => {
+      const updatedCount = currentCount + 1;
+      if (updatedCount === 2) {
+        setImagesLoaded(true);
+      }
+      return updatedCount;
+    });
   };
-
-  useEffect(() => {
-    if (loadedCount === 2) {
-      setImagesLoaded(true);
-    } else {
-      setImagesLoaded(false);
-    }
-  }, [loadedCount]);
-  //----------//
-  const [resetTimer, setResetTimer] = useState(false); //++
-  //----------//
-
-  //----------//
 
   const gameCardClick = (option: string) => {
     if (option === 'forward') {
@@ -74,15 +75,11 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
         return;
       }
       if (data[robotImages[robotIndex]?.key]) {
-        //--move onto the next pair of robot images
+        //--this code operates to move onto the next pair of robot images
         setRobotIndex((prev) => prev + 1);
-        setResetTimer(true); //++
-        setLoadedCount(0);
 
-        setTimeout(() => {
-          //check if this code is necessary
-          setResetTimer(false);
-        }, 0);
+        setLoadedCount(0); //@@
+        setImagesLoaded(false); //@@
       }
     } else {
       if (!robotIndex) return;
@@ -162,7 +159,7 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
             {/* //-- The img elements below each represent each of the robot image choices for the game */}
             {/* //-- This is the code where the images are loaded */}
             <img
-              onLoad={whenImageLoads} //--
+              onLoad={whenImgLoads} //--
               onClick={() => handleClickRobot(0)}
               className={styles.robot}
               src={robotImages[robotIndex].data[0].toString()}
@@ -177,7 +174,7 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
             onClick={() => handleClickRobot(1)}
           >
             <img
-              onLoad={whenImageLoads} //--
+              onLoad={whenImgLoads} //--
               onClick={() => handleClickRobot(1)}
               className={styles.robot}
               src={robotImages[robotIndex].data[1].toString()}
@@ -188,7 +185,7 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
       </div>
       {/* here is timer component*/}
       {/* //-- Marco timer component */}
-      <Timer startOnLoad={imagesLoaded} />
+      <Timer imagesLoadedProp={imagesLoaded} />
       {/* //++ */}
 
       {/*buttons*/}
