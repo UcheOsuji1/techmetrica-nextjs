@@ -3,6 +3,7 @@ import { SiteFooter } from '@/components/footer/footer';
 import { Header } from '@/components/header/header';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AuthProvider } from '../hooks/AuthContext';
+import ProviderWrapper from '@/components/auth/ProviderWrapper';
 import { siteConfig } from '@/config/site';
 import '@/styles/globals.css';
 import type { Metadata } from 'next';
@@ -69,7 +70,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <AuthProvider>
+        <ProviderWrapper>
           <ThemeProvider
             attribute="class"
             defaultTheme="light"
@@ -82,7 +83,7 @@ export default function RootLayout({
               <SiteFooter />
             </div>
           </ThemeProvider>
-        </AuthProvider>
+        </ProviderWrapper>
       </body>
     </html>
   );

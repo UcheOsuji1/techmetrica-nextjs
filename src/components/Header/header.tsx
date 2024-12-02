@@ -6,14 +6,14 @@ import { Roboto_Slab, Raleway } from 'next/font/google';
 import OrangeUnfilledButton from '../buttons/orange-unfilled-button/orange-unfilled-button';
 import { useAuth } from '../../hooks/AuthContext';
 import ProfilePicture from './profile-picture/profile-picture';
-
+import { useSession } from 'next-auth/react';
 const roboto_slab = Roboto_Slab({ subsets: ['latin'] });
 const raleway = Raleway({ subsets: ['latin'] });
 const nav_link_font = `${raleway.className}`;
 
 export function Header() {
-  const { isLoggedIn } = useAuth();
-
+  let isLoggedIn = false;
+  const { data: session, status } = useSession();
   return (
     <header>
       <nav className="header bg-white-500 py-4 px-[120px]">
@@ -31,14 +31,16 @@ export function Header() {
             <Link href="/contact" className="navlinks__link">
               <span className={`${nav_link_font}`}>Contact</span>
             </Link>
-            {isLoggedIn ? (
+            {session ? (
               <ProfilePicture />
             ) : (
               <>
-                <Link href="/sign-in" className="navlinks__link">
+                <Link href="/api/auth/signin" className="navlinks__link">
                   <span className={`${nav_link_font}`}>Sign In</span>
                 </Link>
-                <OrangeUnfilledButton link='/sign-up'>Sign Up</OrangeUnfilledButton>
+                <OrangeUnfilledButton link="/api/auth/signin">
+                  Sign Up
+                </OrangeUnfilledButton>
               </>
             )}
           </div>

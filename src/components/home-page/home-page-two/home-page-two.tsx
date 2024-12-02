@@ -1,4 +1,4 @@
-"use client"
+'use client';
 
 import './home-page-two.css';
 import React, { useMemo, useState } from 'react';
@@ -8,17 +8,15 @@ import Link from 'next/link';
 import SkewedTitle from '@/components/skewed-title/skewed-title';
 import { FONT_SIZES } from '@/components/skewed-title/skewed-title';
 import { useAuth } from '../../../hooks/AuthContext';
-
+import { useSession } from 'next-auth/react';
 function HomePageTwo() {
-  const { isLoggedIn } = useAuth()
-
+  const isLoggedIn = true;
+  const { data: session, status } = useSession();
   return (
     <section className="HomePageTwo bg-cream flex flex-col">
       <SkewedTitle
         className="HomePageTwo__title"
-        text={
-          isLoggedIn ? "Jump Back In" : 'Pick A Game to Get Started'
-        }
+        text={session ? 'Jump Back In' : 'Pick A Game to Get Started'}
         bg_color="techmetrica-dark-red"
         fg_color="techmetrica-red"
         font_size={FONT_SIZES.LARGE}
