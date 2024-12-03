@@ -7,10 +7,11 @@ export const authOptions: AuthOptions = {
       clientId: process.env.GOOGLE_CLIENT_ID!,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
       httpOptions: {
-        timeout: 15000,
+        timeout: 10000,
       },
     }),
   ],
+  debug: true, // Enable debug mode
   secret: process.env.NEXTAUTH_SECRET,
 };
 
