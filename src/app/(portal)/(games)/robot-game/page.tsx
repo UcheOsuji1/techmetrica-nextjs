@@ -8,9 +8,8 @@ import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import robotImages from './assets/robots.ts';
 import ConsentFormPage from './consent-form-page/consent-form-page';
 import ProfilePage from './profile-page/profile-page';
-import Card from './card/card';
-import SillyQuestionPage from './Survey-page/sillyquestionpage';  // Make sure the file name and path are correct
-
+import Card from './Card/Card';
+import SillyQuestionPage from './Survey-page/sillyquestionpage'; // Make sure the file name and path are correct
 
 import { Button } from '@/components/ui/button';
 
@@ -180,7 +179,7 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
         )}
       </div>
     </Card>,
-     <SillyQuestionPage key={6} onFinish={incrementElement} />,
+    <SillyQuestionPage key={6} onFinish={incrementElement} />,
     <Card key={5} className={styles.resultPage} defaultButtons={false}>
       <ProfilePage data={data} />
       <div
