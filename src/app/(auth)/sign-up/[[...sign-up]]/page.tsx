@@ -5,7 +5,7 @@ import Image from 'next/image';
 import TechBrain from './techbrain.jpg';
 export default function SignupPage() {
   const handleGoogleSignup = () => {
-    signIn('google', { callbackUrl: '/' }); // Redirect to home after signup
+    signIn('google', { callbackUrl: '/' });
   };
 
   return (
@@ -24,7 +24,10 @@ export default function SignupPage() {
         <h3 className="text-3xl font-thin ">
           Start discovering about yourself now
         </h3>
-        <button className="flex justify-center items-center border-2 border-[#3BAEB5] text-black px-4 py-2 hover:bg-[#3BAEB5] hover:text-white transition">
+        <button
+          className="flex justify-center items-center border-2 border-[#3BAEB5] text-black px-4 py-2 hover:bg-[#3BAEB5] hover:text-white transition"
+          onClick={handleGoogleSignup}
+        >
           <img
             src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg"
             alt="Google Icon"
