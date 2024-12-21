@@ -16,8 +16,7 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import OrangeButton from './orange-button/orange-button';
 
-import Timer from '@/components/clickTimer/clickTimer'; //--"@" means root directory "." means current directory
-//--did not need to specify the file extension.
+import Timer from '@/components/clickTimer/clickTimer';
 
 interface FinalData {
   data: any[];
@@ -32,11 +31,6 @@ type robotState = {
 };
 
 const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
-  //--this entire Robots variable, which is a function, is the entire component.
-  //--
-
-  //   const navigate = useNavigate();
-
   const router = useRouter();
   const [currentElementIndex, setCurrentElementIndex] = useState(0);
 
@@ -44,17 +38,8 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
   const [robotIndex, setRobotIndex] = useState<number>(0); //
 
   //----------//
-  const [imagesLoaded, setImagesLoaded] = useState(false); //--state that represents if BOTH images are loaded or not.
-  const [loadedCount, setLoadedCount] = useState(0); //--this will keep track of how many of the robot images have loaded. Will run code only if both images have loaded.
-
-  //--the state in this function was not accurately updated
-  // const whenImgLoads = () => {
-  //   //--when an image finishes loading, update the loadedCount state by incrementing it by 1.
-  //   setLoadedCount((currentCount) => currentCount + 1);
-  //   if (loadedCount === 2) { //loadedCount had not been immediately updated yet, even tho setter method was called right before it.
-  //     setImagesLoaded(true);
-  //   }
-  // };
+  const [imagesLoaded, setImagesLoaded] = useState(false);
+  const [loadedCount, setLoadedCount] = useState(0);
 
   const whenImgLoads = () => {
     setLoadedCount((currentCount) => {
