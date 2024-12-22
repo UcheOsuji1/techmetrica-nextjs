@@ -1,4 +1,4 @@
-"use client"
+'use client';
 
 import './home-page-one.css';
 import SkewedTitle from '@/components/skewed-title/skewed-title';
@@ -8,18 +8,15 @@ import { Games, Sizes } from '@/components/game-card/game-card';
 import Link from 'next/link';
 import LoggedInLeft from './logged-in-left';
 import GuestLeft from './guest-left';
+import { useSession } from 'next-auth/react';
 import { useAuth } from '../../../hooks/AuthContext';
 
 export default function HomePageOne() {
-  const { isLoggedIn } = useAuth()
-
+  const isLoggedIn = true;
+  const { data: session, status } = useSession();
   return (
     <section className="HomePageOne">
-      {isLoggedIn ?
-        <LoggedInLeft />
-        :
-        <GuestLeft />
-      }
+      {session ? <LoggedInLeft /> : <GuestLeft />}
       <div className="HomePageOne__right-side">
         <SkewedTitle
           className="right-side__title"
