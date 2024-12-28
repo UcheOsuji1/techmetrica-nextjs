@@ -3,7 +3,7 @@
   "javascript.suggest.completeFunctionCalls": true,
   "vim.useSystemClipboard": true,
   "workbench.startupEditor": "none",
-  "workbench.colorTheme": "Nebula Oni (Spirograph)",
+  "workbench.colorTheme": "GitHub Dark Default",
   "editor.multiCursorModifier": "ctrlCmd",
   "search.showLineNumbers": true,
   "[search-result]": {
