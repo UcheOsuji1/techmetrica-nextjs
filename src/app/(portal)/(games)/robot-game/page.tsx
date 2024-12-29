@@ -80,7 +80,11 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
         incrementElement();
         return;
       }
-      if (data[robotImages[robotIndex]?.key]) setRobotIndex((prev) => prev + 1);
+      if (data[robotImages[robotIndex]?.key]) {
+        setRobotIndex((prev) => prev + 1);
+        setLoadedCount(0); //ADDED, should've been in the merge
+        setImagesLoaded(false); //ADDED, shouldve been in the merge
+      }
     } else {
       if (!robotIndex) return;
       setRobotIndex((prev) => prev - 1); //--go back to the previous pair of robot images.
