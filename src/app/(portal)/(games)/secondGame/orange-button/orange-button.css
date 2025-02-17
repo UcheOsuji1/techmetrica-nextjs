@@ -1,0 +1,20 @@
+.OrangeButton {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+
+  border-radius: 8px;
+  border: solid 2px transparent;
+  background-color: rgb(240, 240, 240);
+
+  user-select: none;
+}
+
+.OrangeButton:hover {
+  cursor: pointer;
+  border: 2px solid gray;
+}
+
+.OrangeButton:active {
+  background-color: rgb(240, 112, 20);
+}

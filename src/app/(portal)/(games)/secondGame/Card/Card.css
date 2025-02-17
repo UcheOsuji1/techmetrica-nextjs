@@ -1,0 +1,31 @@
+.Card {
+  background-color: rgb(255, 255, 255);
+  border-radius: 8px;
+  padding: 20px 20px 20px 20px;
+  margin-left: 20%;
+  margin-right: 20%;
+}
+
+.Card .card-button-section {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: 2rem;
+}
+
+.Card .OrangeButton {
+  padding: 10px 30px;
+  display: block;
+  color: black;
+  font-weight: 400;
+  font-size: 0.85em;
+  line-height: 2em;
+}
+
+.Card .hidden {
+  display: none;
+}
+
+.Card .invisible {
+  visibility: hidden;
+}
