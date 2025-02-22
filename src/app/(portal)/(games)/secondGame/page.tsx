@@ -1,6 +1,8 @@
 'use client';
 
-import styles from './robot-game.module.css';
+import styles from './folkTheories-game.module.css'; //folk theories css, copy of robot css file
+import metaphorSentences from "./assets/metaphors.ts"; //--
+
 import { cn } from "@/lib/utils";
 import { map } from "zod";
 import { NoStrike, NoStrikeSmall } from './assets/images';
@@ -16,6 +18,7 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import OrangeButton from './orange-button/orange-button';
 
+
 interface FinalData {
   data: any[];
 }
@@ -28,7 +31,7 @@ type robotState = {
   [key in typeof robotImages[number]['key']]: dataT[]
 }
 
-const Robots: any = ({onFinish = (finalData: FinalData) => {} }) => {
+const Metaphors: any = ({onFinish = (finalData: FinalData) => {} }) => {
   //   const navigate = useNavigate();
   const router = useRouter();
   const [currentElementIndex, setCurrentElementIndex] = useState(0);
@@ -36,18 +39,28 @@ const Robots: any = ({onFinish = (finalData: FinalData) => {} }) => {
   const [data, setData] = useState<robotState>({});
   const [robotIndex, setRobotIndex] = useState<number>(0);
 
+  const [metaphorIndex, setMetaphorIndex] = useState<number>(0); //--
 
-  const gameCardClick = (option: string) => {
+  const gameCardClick = (option: string) => { //forward/backward button
 
-    if (option === 'forward') {
-      if (robotIndex + 1 >= robotImages.length && data[robotImages[robotIndex]?.key]) {
-        incrementElement()
+    if (option === 'forward') { 
+      if (metaphorIndex + 1 >= metaphorSentences.length && metaphorSentences[metaphorIndex]?.key) {//if all questions done, go to next page
+        incrementElement() 
         return
       }
-      if(data[robotImages[robotIndex]?.key]) setRobotIndex(prev => prev + 1);
+      // if (metaphorIndex + 1 >= metaphorSentences.length && data[metaphorSentences[metaphorIndex]?.key]) {//if all questions done, go to next page
+      //   incrementElement() 
+      //   return
+      // }
+        setMetaphorIndex(prev => prev + 2); //updates the metaphorIndex
+        console.log(metaphorIndex);
+      // if (data[metaphorSentences[metaphorIndex]?.key]) { //**
+      //   setMetaphorIndex(prev => prev + 1); //updates the metaphorIndex
+      //   console.log(metaphorIndex);
+      // }
     } else {
-      if (!robotIndex) return
-      setRobotIndex(prev => prev - 1);
+      if (!metaphorIndex) return
+      setMetaphorIndex(prev => prev - 2); //updates the metaphorIndex
     }
   };
 
@@ -77,12 +90,12 @@ const Robots: any = ({onFinish = (finalData: FinalData) => {} }) => {
     });
   };
 
-  function capitalizeFirstLetter(str) {
-    return str.charAt(0).toUpperCase() + str.slice(1);
-  }
+  // function capitalizeFirstLetter(str) {
+  //   return str.charAt(0).toUpperCase() + str.slice(1);
+  // }
 
-  const handleClickRobot = (index) => {
-    const name = robotImages[robotIndex].key
+  const handleClickMetaphor = (index) => {
+    const name = robotImages[robotIndex].key //name = Afraid
     setData((state) => ({
       ...state,
       [name]: robotImages[robotIndex].data
@@ -101,28 +114,28 @@ const Robots: any = ({onFinish = (finalData: FinalData) => {} }) => {
       <ConsentFormPage key={0} onConsentButtonClick={incrementElement} />,
     // pictures
       <Card key={4} className={styles.gameCard} defaultButtons={false}>
-        <h4 className={styles.upperHeader} >Look at the emotion below. Which robot makes you feel that emotion more?</h4>
-        <h3 className={styles.robotHeader}>
-          {capitalizeFirstLetter(robotImages[robotIndex]?.key)}
+        <h4 className={styles.upperHeader} >Which metaphor best describes your relationship with your phone?</h4>
+        <h3 className={styles.metaphorHeader1}>
+          {metaphorSentences[metaphorIndex]?.key} {/* update the metaphor name in each forward button press */}
+          {/* {capitalizeFirstLetter(metaphorSentences[metaphorIndex]?.key)} */}
+          {/* displays multi-tool */}
+        </h3>
+        <h3 className={styles.metaphorHeader2}>
+          {metaphorSentences[metaphorIndex + 1]?.key} {/* update the metaphor name in each forward button press */}
+          {/* {capitalizeFirstLetter(metaphorSentences[metaphorIndex + 1]?.key)} */}
+          {/* displays boredom */}
         </h3>
         <div className={styles.robotGameContainer}>
           <div className={styles.robotGameWrapper}>
-
-            <div className={cn(styles.robotWrapper, checkIsSelected(0) && styles.selected )} onClick={() => handleClickRobot(0)}>
-              <img
-                onClick={() => handleClickRobot(0)}
-                className={styles.robot}
-                src={robotImages[robotIndex].data[0].toString()}
-                alt="robot"
-              />
+            <div className={cn(styles.robotWrapper, checkIsSelected(0) && styles.selected )} onClick={() => handleClickMetaphor(0)}>
+              <p>
+                {metaphorSentences[metaphorIndex]?.data.toString()} {/* display one of the metaphor sentences */}
+              </p>
             </div>
-            <div className={cn(styles.robotWrapper, checkIsSelected(1) && styles.selected )} onClick={() => handleClickRobot(1)}>
-              <img
-                onClick={() => handleClickRobot(1)}
-                className={styles.robot}
-                src={robotImages[robotIndex].data[1].toString()}
-                alt="robot"
-              />
+            <div className={cn(styles.robotWrapper, checkIsSelected(1) && styles.selected)} onClick={() => handleClickMetaphor(1)}>
+              <p>
+                {metaphorSentences[metaphorIndex + 1]?.data.toString()}
+              </p>
             </div>
           </div>
         </div>
@@ -132,21 +145,23 @@ const Robots: any = ({onFinish = (finalData: FinalData) => {} }) => {
         <div className="buttonSection flex justify-between m-5">
           <button
             key="backward"
-            className={cn(styles.gameButton, robotIndex === 0 && styles.disabled )}
+              className={cn(styles.gameButton, metaphorIndex === 0 && styles.disabled )} //in the end, className=gameButton or className=gameButton disabled
             onClick={() => gameCardClick('backward')}
           >
             ←
           </button>
           {robotIndex + 1 < robotImages.length ? <button
             key="forward"
-            className={cn(styles.gameButton, !data[robotImages[robotIndex]?.key] && styles.disabled)}
+              className={cn(styles.gameButton, !data[metaphorSentences[metaphorIndex]?.key] && styles.disabled)}
+            // className={cn(styles.gameButton, !data[robotImages[robotIndex]?.key] && styles.disabled)}
             onClick={() => gameCardClick('forward')}
           >
             →
           </button> :
             <button
               key="forward"
-              className={cn(styles.gameButton, !data[robotImages[robotIndex]?.key] && styles.disabled )}
+              className={cn(styles.gameButton, !data[metaphorSentences[metaphorIndex]?.key] && styles.disabled )}
+              // className={cn(styles.gameButton, !data[robotImages[robotIndex]?.key] && styles.disabled )}
               onClick={() => gameCardClick('forward')}
             >
               Submit
@@ -162,7 +177,7 @@ const Robots: any = ({onFinish = (finalData: FinalData) => {} }) => {
         {Object.entries(data).map((el) => {
             return (
                 <div className={styles.robotGameContainer}>
-                  <h4 className={styles.robotHeader}>{el[0]}</h4>
+                  <h4 className={styles.metaphorHeader1}>{el[0]}</h4>
                   <div className={styles.robotGameWrapper}>
                     <div className={cn(styles.robotWrapper, el[1][0].selected && styles.selected )}>
                       <img
@@ -203,4 +218,4 @@ const Robots: any = ({onFinish = (finalData: FinalData) => {} }) => {
   return <div className="robotsGame">{elements[currentElementIndex]}</div>;
 };
 
-export default Robots;
+export default Metaphors;

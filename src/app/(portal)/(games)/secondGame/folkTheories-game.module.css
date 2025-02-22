@@ -39,12 +39,25 @@
   max-height: 500px;
 }
 
-.robotHeader {
+
+.metaphorHeader1 {
+  display: inline-block;
+  color: #000;
   font-weight: 600;
   font-size: 30px;
-  color: #000;
-  line-height: 100px;
+  width: 50%;
   text-align: center;
+
+}
+
+.metaphorHeader2 {
+  display: inline-block;
+  color: #000;
+  font-weight: 600;
+  font-size: 30px;
+  width: 50%;
+  text-align: center;
+
 }
 
 @media (max-width: 500px) {

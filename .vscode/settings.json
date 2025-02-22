@@ -14,10 +14,10 @@
   "editor.lineNumbers": "relative",
   "vim.smartRelativeLine": true,
   "editor.guides.indentation": false,
-  "editor.formatOnType": true,
+  "editor.formatOnType": true, //--
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "prettier.arrowParens": "avoid",
-  "editor.formatOnSave": true,
+  "editor.formatOnSave": true, //--
   "explorer.confirmDelete": false,
   "settingsSync.ignoredSettings": [],
   "eslint.timeBudget.onFixes": {

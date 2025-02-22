@@ -73,7 +73,7 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
 
   const gameCardClick = (option: string) => {
     if (option === 'forward') {
-      if (
+      if ( //
         robotIndex + 1 >= robotImages.length &&
         data[robotImages[robotIndex]?.key]
       ) {
