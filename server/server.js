@@ -1,94 +1,26 @@
 const express = require('express');
-const dotenv = require('dotenv');
-const knex = require('knex');
-const path = require('path');
-const cors = require('cors');
-const fs = require('fs');
-const cookieParser = require('cookie-parser');
-
-// Load environment variables from .env file
-dotenv.config();
+const mysql = require('mysql2/promise');
 
 const app = express();
-// const port = process.env.PORT || 10000;
-const corsOptions = {
-  origin: true, // Allow any origin
-  credentials: true,
-};
-app.use(cors(corsOptions));
+const PORT = 3001;
 
-// Middleware for parsing JSON bodies and cookies
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-app.use(cookieParser()); // Required for parsing cookies
-
-// server.js
-
-// Create Knex instance FIRST
-const db = knex({
-  client: 'mysql2',
-  connection: {
-    host: process.env.DB_HOST || 'localhost',
-    user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME || 'testdb',
-    port: process.env.DB_PORT || 3306, // Default MySQL port
-  },
+const pool = mysql.createPool({
+  host: 'mysql-techm.alwaysdata.net',
+  user: 'techm',
+  password: 'pkAA@1943tech',
+  database: 'techm_2025',
 });
 
-// Middleware to attach db to request
-app.use((req, res, next) => {
-  req.db = db; // Attach the Knex db object to req
-  next();
+app.get('/health', async (req, res) => {
+  try {
+    const connection = await pool.getConnection();
+    await connection.ping();
+    connection.release();
+    res.status(200).send('Database connected');
+  } catch (error) {
+    res.status(500).send('Database connection failed');
+  }
 });
 
-//app.use((req, res, next) => {
-//if (req.cookies.session_id && !req.query.session_id) {
-//req.query.session_id = req.cookies.session_id; // Inject session_id from cookie to query
-//}
-//next();
-//});
-
-db.raw('SELECT 1')
-  .then(() => {
-    console.log('Connected to the database');
-  })
-  .catch((err) => {
-    console.error('Error connecting to the database:', err);
-    process.exit(1);
-  });
-
-const loadRoutes = (directories) => {
-  directories.forEach((dir) => {
-    fs.readdirSync(dir).forEach((file) => {
-      const fullPath = path.join(dir, file);
-      if (fs.lstatSync(fullPath).isDirectory()) {
-        loadRoutes([fullPath]); // Recurse into subdirectory
-      } else if (file.endsWith('.js')) {
-        const { path: routePath, router } = require(fullPath);
-        if (routePath && router) {
-          router.locals = { db }; // Pass the Knex db object to the router
-          app.use(routePath, router);
-          console.log(`Loaded route: ${routePath}`);
-        } else {
-          console.warn(
-            `Skipping file ${fullPath} as it does not export a path and router`,
-          );
-        }
-      }
-    });
-  });
-};
-
-// Load routes only from the 'routes' directory
-loadRoutes([path.join(__dirname, 'routes')]);
-
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
-
-app.get('/newuser', async (req, res) => {
-  email = req.body.email;
-  await db('techmetrica').insert(email);
-});
+// Start server
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

@@ -55,21 +55,21 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
   };
 
   const finish = async () => {
+    console.log(data);
     onFinish({
       data: data as any,
     });
-    await fetch(
-      `/robotEmotions/${session?.user?.email ?? 'defaultSessionId'}`,
-      {
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-        },
-        method: 'POST',
-        body: JSON.stringify(data),
-      },
-    );
-    router.push('/games');
+    const response = await fetch('/api/robotEmotions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: session?.user?.email,
+        gameId: 3,
+        round: 1,
+        resultData: data,
+      }),
+    });
+    router.push('/');
   };
 
   const decrementElement = () => {
