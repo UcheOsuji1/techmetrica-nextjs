@@ -1,3 +1,19 @@
+const multiTool = '/game/metaphorImages/multiToolPic.png';
+const boredom = '/game/metaphorImages/boredomPic.png';
+const teacher = '/game/metaphorImages/teacherPic.png';
+const library = '/game/metaphorImages/libraryPic.png';
+const navigator = '/game/metaphorImages/navigatorPic.png';
+const escape = '/game/metaphorImages/escapePic.png';
+const fingerPulse = '/game/metaphorImages/fingerOnPulsePic.png';
+const memoryKeep = '/game/metaphorImages/memoryKeeper.png';
+const coach = '/game/metaphorImages/coachPic.png';
+const creativeAssistant = '/game/metaphorImages/creativeAssistant.png';
+const outfit = '/game/metaphorImages/outfitPic.png';
+const soapbox = '/game/metaphorImages/soapBox.png';
+const socialCrutch = '/game/metaphorImages/socialCrutchPic.png';
+const friend = '/game/metaphorImages/friendPic.png';
+
+
 const metaphorSentences = [
   {
     key: 'Multi-tool',
@@ -57,4 +73,22 @@ const metaphorSentences = [
   }
 ];
 
-export default metaphorSentences;
+const metaphorImages = [
+  multiTool,
+  boredom,
+  teacher,
+  library,
+  navigator,
+  escape,
+  fingerPulse,
+  memoryKeep,
+  coach,
+  creativeAssistant,
+  outfit,
+  soapbox,
+  socialCrutch,
+  friend
+]
+
+export { metaphorImages, metaphorSentences };
+

@@ -1,7 +1,14 @@
 'use client';
 
 import styles from './folkTheories-game.module.css'; //folk theories css, copy of robot css file
-import metaphorSentences from "./assets/metaphors.ts"; //--
+
+
+// import metaphorImages from './assets/metaphors.ts'; 
+// import metaphorSentences from './assets/metaphors.ts'; 
+
+
+import { metaphorImages, metaphorSentences } from './assets/metaphors.ts'; 
+
 
 import { cn } from "@/lib/utils";
 import { map } from "zod";
@@ -105,6 +112,7 @@ const Metaphors: any = ({onFinish = (finalData: FinalData) => {} }) => {
 
   const checkIsSelected = (index) => {
     const name = robotImages[robotIndex].key
+    // selectedPic
     const selectedPic = data[name]?.find((item) => item.selected)?.photo
     if(selectedPic === robotImages[robotIndex].data[index]) return true
     return false
@@ -127,13 +135,21 @@ const Metaphors: any = ({onFinish = (finalData: FinalData) => {} }) => {
         </h3>
         <div className={styles.robotGameContainer}>
           <div className={styles.robotGameWrapper}>
-            <div className={cn(styles.robotWrapper, checkIsSelected(0) && styles.selected )} onClick={() => handleClickMetaphor(0)}>
+            <div className={cn(styles.metaphorWrapper, checkIsSelected(0) && styles.selected )} onClick={() => handleClickMetaphor(0)}>
               <p>
-                {metaphorSentences[metaphorIndex]?.data.toString()} {/* display one of the metaphor sentences */}
+                <img
+                  className={styles.metaphorImage}
+                  src={metaphorImages[metaphorIndex]}
+                />
+                {metaphorSentences[metaphorIndex]?.data.toString()} {/* display metaphor sentence */}
               </p>
             </div>
-            <div className={cn(styles.robotWrapper, checkIsSelected(1) && styles.selected)} onClick={() => handleClickMetaphor(1)}>
+            <div className={cn(styles.metaphorWrapper, checkIsSelected(1) && styles.selected)} onClick={() => handleClickMetaphor(1)}>
               <p>
+                <img
+                  className={styles.metaphorImage}
+                  src={metaphorImages[metaphorIndex + 1]}
+                />
                 {metaphorSentences[metaphorIndex + 1]?.data.toString()}
               </p>
             </div>
@@ -179,16 +195,16 @@ const Metaphors: any = ({onFinish = (finalData: FinalData) => {} }) => {
                 <div className={styles.robotGameContainer}>
                   <h4 className={styles.metaphorHeader1}>{el[0]}</h4>
                   <div className={styles.robotGameWrapper}>
-                    <div className={cn(styles.robotWrapper, el[1][0].selected && styles.selected )}>
+                    <div className={cn(styles.metaphorWrapper, el[1][0].selected && styles.selected )}>
                       <img
-                        className={styles.robot}
+                        className={styles.metaphorImage}
                         src={el[1][0].photo.toString()}
                         alt="robot"
                       />
                     </div>
-                    <div className={cn(styles.robotWrapper, el[1][1].selected && styles.selected )}>
+                    <div className={cn(styles.metaphorWrapper, el[1][1].selected && styles.selected )}>
                       <img
-                        className={styles.robot}
+                        className={styles.metaphorImage}
                         src={el[1][1].photo.toString()}
                         alt="robot"
                       />

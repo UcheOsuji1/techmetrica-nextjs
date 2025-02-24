@@ -17,7 +17,6 @@ const hopeless2 = 'game/robot/robotImages/hopeless2.png';
 const satisfied1 = 'game/robot/robotImages/satisfied1.png';
 const satisfied2 = 'game/robot/robotImages/satisfied2.png';
 
-
 const robotImages = [
   {
     key: 'Afraid',
