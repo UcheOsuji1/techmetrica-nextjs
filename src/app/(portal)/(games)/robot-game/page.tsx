@@ -54,6 +54,23 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
     });
   };
   const [timer, setTimer] = useState(60);
+  //''
+  useEffect(() => {
+    console.log('robotIndex changed:', robotIndex);
+  }, [robotIndex]);
+
+  //]]
+  //update the robotIndex immediately when the data array changes.
+  // useEffect(() => {
+  //   if (data[robotImages[robotIndex]?.key]) {
+  //     setRobotIndex((prev) => prev + 1);
+  //   }
+  // }, [data]); // Runs every time `data` updates
+  useEffect(() => {
+    if (data[robotImages[robotIndex]?.key]) {
+      gameCardClick('forward');
+    }
+  }, [data]); // Runs every time `data` updates
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -71,9 +88,11 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
     return () => clearInterval(interval);
   }, []);
 
+  //this updates the robotIndex once it has been selected and the forward button has been pressed.
   const gameCardClick = (option: string) => {
     if (option === 'forward') {
-      if ( //
+      if (
+        //
         robotIndex + 1 >= robotImages.length &&
         data[robotImages[robotIndex]?.key]
       ) {
@@ -82,6 +101,7 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
       }
       if (data[robotImages[robotIndex]?.key]) {
         setRobotIndex((prev) => prev + 1);
+
         setLoadedCount(0); //ADDED, should've been in the merge
         setImagesLoaded(false); //ADDED, shouldve been in the merge
       }
@@ -149,6 +169,9 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
         Look at the emotion below. Which robot makes you feel that emotion more?
       </h4>
       <h3 className={styles.robotHeader}>
+        {/* //issue here later on, when i finish last robot image question. */}
+        {/* HERE */}
+        robotIndex is {robotIndex}
         {capitalizeFirstLetter(robotImages[robotIndex]?.key)}
       </h3>
       <div className={styles.robotGameContainer}>
@@ -164,7 +187,10 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
             {/* //-- This is the code where the images are loaded */}
             <img
               onLoad={whenImgLoads} //--
-              onClick={() => handleClickRobot(0)}
+              onClick={
+                () => handleClickRobot(0)
+                //gameCardClick('forward');
+              }
               className={styles.robot}
               src={robotImages[robotIndex].data[0].toString()}
               alt="robot"
@@ -179,9 +205,12 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
           >
             <img
               onLoad={whenImgLoads} //--
-              onClick={() => handleClickRobot(1)}
+              onClick={
+                () => handleClickRobot(1)
+                //gameCardClick('forward'); //this increments robotIndex by 1
+              }
               className={styles.robot}
-              src={robotImages[robotIndex].data[1].toString()}
+              src={robotImages[robotIndex].data[1].toString()} //here the new updated robot image should display based on robotIndex incrementation
               alt="robot"
             />
           </div>
@@ -191,9 +220,8 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
       {/* //-- Marco timer component */}
       <Timer imagesLoadedProp={imagesLoaded} />
       {/* //++ */}
-
       {/*buttons*/}
-      <div className="buttonSection flex justify-between m-5">
+      {/* <div className="buttonSection flex justify-between m-5">
         <button
           key="backward"
           className={cn(styles.gameButton, robotIndex === 0 && styles.disabled)}
@@ -224,7 +252,7 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
             Submit
           </button>
         )}
-      </div>
+      </div> */}
     </Card>,
     <SillyQuestionPage key={6} onFinish={incrementElement} />,
     <Card key={5} className={styles.resultPage} defaultButtons={false}>
