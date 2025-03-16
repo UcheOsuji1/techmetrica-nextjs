@@ -7,8 +7,9 @@ import { NoStrike, NoStrikeSmall } from './assets/images';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import robotImages from './assets/robots.ts';
 import ConsentFormPage from './consent-form-page/consent-form-page';
-import Card from './card/card';
-import { useSession } from 'next-auth/react';
+import ProfilePage from './profile-page/profile-page';
+import Card from './Card/Card';
+import SillyQuestionPage from './Survey-page/sillyquestionpage'; // Make sure the file name and path are correct
 
 import { Button } from '@/components/ui/button';
 
@@ -16,6 +17,8 @@ import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import OrangeButton from './orange-button/orange-button';
+
+import Timer from '@/components/clickTimer/clickTimer';
 
 interface FinalData {
   data: any[];
@@ -35,27 +38,62 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
   const [currentElementIndex, setCurrentElementIndex] = useState(0);
   const { data: session } = useSession();
 
-  const [data, setData] = useState<robotState>({});
-  const [robotIndex, setRobotIndex] = useState<number>(0);
+  const [data, setData] = useState<robotState>({}); //
+  const [robotIndex, setRobotIndex] = useState<number>(0); //
+
+  //----------//
+  const [imagesLoaded, setImagesLoaded] = useState(false);
+  const [loadedCount, setLoadedCount] = useState(0);
+
+  const whenImgLoads = () => {
+    setLoadedCount((currentCount) => {
+      const updatedCount = currentCount + 1;
+      if (updatedCount === 2) {
+        setImagesLoaded(true);
+      }
+      return updatedCount;
+    });
+  };
+  const [timer, setTimer] = useState(60);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTimer((prevTimer) => {
+        if (prevTimer > 0) {
+          return prevTimer - 1;
+        } else {
+          gameCardClick('forward');
+          // Reset timer for the next question
+          return 60;
+        }
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   const gameCardClick = (option: string) => {
     if (option === 'forward') {
       if (
+        //
         robotIndex + 1 >= robotImages.length &&
         data[robotImages[robotIndex]?.key]
       ) {
         incrementElement();
         return;
       }
-      if (data[robotImages[robotIndex]?.key]) setRobotIndex((prev) => prev + 1);
+      if (data[robotImages[robotIndex]?.key]) {
+        setRobotIndex((prev) => prev + 1);
+        setLoadedCount(0); //ADDED, should've been in the merge
+        setImagesLoaded(false); //ADDED, shouldve been in the merge
+      }
     } else {
       if (!robotIndex) return;
-      setRobotIndex((prev) => prev - 1);
+      setRobotIndex((prev) => prev - 1); //--go back to the previous pair of robot images.
     }
   };
 
-  const finish = async () => {
-    console.log(data);
+  const finish = () => {
     onFinish({
       data: data as any,
     });
@@ -76,6 +114,7 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
     if (currentElementIndex <= 0) return;
     let currIndex = currentElementIndex;
     setCurrentElementIndex((current) => {
+      //--Since this is a state setter method, setReact automatically passes currentElementIndex as an argument within the parameter, current.
       currIndex = current;
       return current - 1;
     });
@@ -90,11 +129,11 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
     });
   };
 
-  function capitalizeFirstLetter(str) {
+  function capitalizeFirstLetter(str: String) {
     return str.charAt(0).toUpperCase() + str.slice(1);
   }
 
-  const handleClickRobot = (index) => {
+  const handleClickRobot = (index: number) => {
     const name = robotImages[robotIndex].key;
     setData((state) => ({
       ...state,
@@ -105,7 +144,7 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
     }));
   };
 
-  const checkIsSelected = (index) => {
+  const checkIsSelected = (index: number) => {
     const name = robotImages[robotIndex].key;
     const selectedPic = data[name]?.find((item) => item.selected)?.photo;
     if (selectedPic === robotImages[robotIndex].data[index]) return true;
@@ -116,6 +155,8 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
     <ConsentFormPage key={0} onConsentButtonClick={incrementElement} />,
     // pictures
     <Card key={4} className={styles.gameCard} defaultButtons={false}>
+      {/* //-- Marco timer component */}
+      {/* //-- <Timer /> */}
       <h4 className={styles.upperHeader}>
         Look at the emotion below. Which robot makes you feel that emotion more?
       </h4>
@@ -131,7 +172,10 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
             )}
             onClick={() => handleClickRobot(0)}
           >
+            {/* //-- The img elements below each represent each of the robot image choices for the game */}
+            {/* //-- This is the code where the images are loaded */}
             <img
+              onLoad={whenImgLoads} //--
               onClick={() => handleClickRobot(0)}
               className={styles.robot}
               src={robotImages[robotIndex].data[0].toString()}
@@ -146,6 +190,7 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
             onClick={() => handleClickRobot(1)}
           >
             <img
+              onLoad={whenImgLoads} //--
               onClick={() => handleClickRobot(1)}
               className={styles.robot}
               src={robotImages[robotIndex].data[1].toString()}
@@ -155,6 +200,9 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
         </div>
       </div>
       {/* here is timer component*/}
+      {/* //-- Marco timer component */}
+      <Timer imagesLoadedProp={imagesLoaded} />
+      {/* //++ */}
 
       {/*buttons*/}
       <div className="buttonSection flex justify-between m-5">
@@ -190,9 +238,11 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
         )}
       </div>
     </Card>,
+    <SillyQuestionPage key={6} onFinish={incrementElement} />,
     <Card key={5} className={styles.resultPage} defaultButtons={false}>
       <h2>All Done!</h2>
       <p>You have successfully saved the day! Here is how you did:</p>
+      <ProfilePage data={data} />
       <div className={styles.resultPageContent}>
         {Object.entries(data).map((el) => {
           return (

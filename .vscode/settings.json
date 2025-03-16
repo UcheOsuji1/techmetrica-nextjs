@@ -3,7 +3,7 @@
   "javascript.suggest.completeFunctionCalls": true,
   "vim.useSystemClipboard": true,
   "workbench.startupEditor": "none",
-  "workbench.colorTheme": "Nebula Oni (Spirograph)",
+  "workbench.colorTheme": "GitHub Dark Default",
   "editor.multiCursorModifier": "ctrlCmd",
   "search.showLineNumbers": true,
   "[search-result]": {
@@ -14,10 +14,10 @@
   "editor.lineNumbers": "relative",
   "vim.smartRelativeLine": true,
   "editor.guides.indentation": false,
-  "editor.formatOnType": true,
+  "editor.formatOnType": true, //--
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "prettier.arrowParens": "avoid",
-  "editor.formatOnSave": true,
+  "editor.formatOnSave": true, //--
   "explorer.confirmDelete": false,
   "settingsSync.ignoredSettings": [],
   "eslint.timeBudget.onFixes": {
