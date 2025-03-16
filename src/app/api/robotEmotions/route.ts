@@ -4,10 +4,11 @@ import { db } from '@/lib/util/db';
 export async function POST(req: Request) {
   try {
     const { email, gameId, round, resultData } = await req.json();
-
+    console.log(gameId);
+    const resultDataString = JSON.stringify(resultData);
     const [result] = await db.execute(
-      'INSERT INTO GameResult (email, gameId, datePlayed, round, resultData) VALUES (?, ?, NOW(), ?, ?)',
-      [email, gameId, round, resultData],
+      'INSERT INTO GameResults (email, gameId, round, resultData) VALUES (?, ?, ?, ?)',
+      [email, gameId, round, resultDataString],
     );
 
     return NextResponse.json({ success: true }, { status: 201 });
