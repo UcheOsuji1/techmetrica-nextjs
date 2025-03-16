@@ -10,6 +10,7 @@ import ConsentFormPage from './consent-form-page/consent-form-page';
 import ProfilePage from './profile-page/profile-page';
 import Card from './Card/Card';
 import SillyQuestionPage from './Survey-page/sillyquestionpage'; // Make sure the file name and path are correct
+import ProgressBar from './ProgressBar/ProgressBar'; //==
 
 import { Button } from '@/components/ui/button';
 
@@ -19,6 +20,7 @@ import Image from 'next/image';
 import OrangeButton from './orange-button/orange-button';
 
 import Timer from '@/components/clickTimer/clickTimer';
+
 
 interface FinalData {
   data: any[];
@@ -40,6 +42,7 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
 
   const [data, setData] = useState<robotState>({}); //
   const [robotIndex, setRobotIndex] = useState<number>(0); //
+  const [progress, setProgress] = useState(0); //==
 
   //----------//
   const [imagesLoaded, setImagesLoaded] = useState(false);
@@ -71,7 +74,6 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
 
     return () => clearInterval(interval);
   }, []);
-
   const gameCardClick = (option: string) => {
     if (option === 'forward') {
       if (
@@ -83,12 +85,18 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
         return;
       }
       if (data[robotImages[robotIndex]?.key]) {
+        setProgress(progress + (1/robotImages.length)*100); //==
+        console.log(
+          'progress bar is incrementing by ' + 1 / robotImages.length,
+        ); //==
         setRobotIndex((prev) => prev + 1);
         setLoadedCount(0); //ADDED, should've been in the merge
         setImagesLoaded(false); //ADDED, shouldve been in the merge
       }
     } else {
       if (!robotIndex) return;
+      setProgress(progress - (1/robotImages.length)); //==
+      console.log('progress bar is decrementing by ' + 1 / robotImages.length); //==
       setRobotIndex((prev) => prev - 1); //--go back to the previous pair of robot images.
     }
   };
@@ -152,13 +160,16 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
   };
 
   const elements = [
-    <ConsentFormPage key={0} onConsentButtonClick={incrementElement} />,
+    //this is an array of markup/components. Each index represents a different page.
+    <ConsentFormPage key={0} onConsentButtonClick={incrementElement} />, //first page
     // pictures
     <Card key={4} className={styles.gameCard} defaultButtons={false}>
       {/* //-- Marco timer component */}
       {/* //-- <Timer /> */}
+      <ProgressBar progressProp={progress} /> {/* //== */}
+
       <h4 className={styles.upperHeader}>
-        Look at the emotion below. Which robot makes you feel that emotion more?
+        Look at the emotion below. Which robot makes you feel that emotion more? {/* interesting */}
       </h4>
       <h3 className={styles.robotHeader}>
         {capitalizeFirstLetter(robotImages[robotIndex]?.key)}
@@ -201,9 +212,9 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
       </div>
       {/* here is timer component*/}
       {/* //-- Marco timer component */}
-      <Timer imagesLoadedProp={imagesLoaded} />
+      <Timer imagesLoadedProp={imagesLoaded} />{' '}
+      {/*Timer nested within the Card component*/}
       {/* //++ */}
-
       {/*buttons*/}
       <div className="buttonSection flex justify-between m-5">
         <button
@@ -238,7 +249,7 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
         )}
       </div>
     </Card>,
-    <SillyQuestionPage key={6} onFinish={incrementElement} />,
+    <SillyQuestionPage key={6} onFinish={incrementElement} progressProp={100} />,
     <Card key={5} className={styles.resultPage} defaultButtons={false}>
       <h2>All Done!</h2>
       <p>You have successfully saved the day! Here is how you did:</p>
