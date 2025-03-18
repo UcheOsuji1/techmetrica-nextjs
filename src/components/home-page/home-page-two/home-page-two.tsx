@@ -1,4 +1,4 @@
-"use client"
+'use client';
 
 import './home-page-two.css';
 import React, { useMemo, useState } from 'react';
@@ -10,21 +10,19 @@ import { FONT_SIZES } from '@/components/skewed-title/skewed-title';
 import { useAuth } from '../../../hooks/AuthContext';
 
 function HomePageTwo() {
-  const { isLoggedIn } = useAuth()
+  const { isLoggedIn } = useAuth();
 
   return (
     <section className="HomePageTwo bg-cream flex flex-col">
       <SkewedTitle
         className="HomePageTwo__title"
-        text={
-          isLoggedIn ? "Jump Back In" : 'Pick A Game to Get Started'
-        }
+        text={isLoggedIn ? 'Jump Back In' : 'Pick A Game to Get Started'}
         bg_color="techmetrica-dark-red"
         fg_color="techmetrica-red"
         font_size={FONT_SIZES.LARGE}
       />
       <div className="HomePageTwo__game-area">
-        <Link href={'/'}>
+        <Link href={'/trybuy-game'}>
           <GameCard
             src={`/images/${Games.TRYBUY}.png`}
             alt={Games.TRYBUY}

@@ -1,4 +1,4 @@
-"use client"
+'use client';
 
 import './home-page-one.css';
 import SkewedTitle from '@/components/skewed-title/skewed-title';
@@ -11,15 +11,11 @@ import GuestLeft from './guest-left';
 import { useAuth } from '../../../hooks/AuthContext';
 
 export default function HomePageOne() {
-  const { isLoggedIn } = useAuth()
+  const { isLoggedIn } = useAuth();
 
   return (
     <section className="HomePageOne">
-      {isLoggedIn ?
-        <LoggedInLeft />
-        :
-        <GuestLeft />
-      }
+      {isLoggedIn ? <LoggedInLeft /> : <GuestLeft />}
       <div className="HomePageOne__right-side">
         <SkewedTitle
           className="right-side__title"
@@ -28,7 +24,7 @@ export default function HomePageOne() {
           bg_color="techmetrica-dark-green"
           font_size={FONT_SIZES.MEDIUM}
         />
-        <Link href="/">
+        <Link href="/trybuy-game">
           <GameCard
             src={`/images/${Games.TRYBUY}.png`}
             alt={Games.TRYBUY}
