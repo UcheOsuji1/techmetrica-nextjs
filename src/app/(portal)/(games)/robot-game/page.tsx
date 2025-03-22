@@ -44,6 +44,8 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
   const [imagesLoaded, setImagesLoaded] = useState(false);
   const [loadedCount, setLoadedCount] = useState(0);
 
+  const [timer, setTimer] = useState(60);
+
   const whenImgLoads = () => {
     setLoadedCount((currentCount) => {
       const updatedCount = currentCount + 1;
@@ -53,24 +55,12 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
       return updatedCount;
     });
   };
-  const [timer, setTimer] = useState(60);
-  //''
-  useEffect(() => {
-    console.log('robotIndex changed:', robotIndex);
-  }, [robotIndex]);
-
-  //]]
-  //update the robotIndex immediately when the data array changes.
-  // useEffect(() => {
-  //   if (data[robotImages[robotIndex]?.key]) {
-  //     setRobotIndex((prev) => prev + 1);
-  //   }
-  // }, [data]); // Runs every time `data` updates
+  //everytime data changes, new pair of images
   useEffect(() => {
     if (data[robotImages[robotIndex]?.key]) {
       gameCardClick('forward');
     }
-  }, [data]); // Runs every time `data` updates
+  }, [data]);
 
   useEffect(() => {
     const interval = setInterval(() => {
