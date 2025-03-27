@@ -3,6 +3,7 @@ import { FC } from 'react';
 import Title from '../title/title';
 import OrangeButton from '../orange-button/orange-button';
 import { Button } from '@/components/ui/button';
+import ProgressBar from '../ProgressBar/ProgressBar'; //import Title from '../Title/Title'; original
 
 interface ConsentFormPage {
   onConsentButtonClick?: () => void;
@@ -11,7 +12,7 @@ interface ConsentFormPage {
 const ConsentFormPage: FC<ConsentFormPage> = ({ onConsentButtonClick }) => {
   return (
     <div className="ConsentFormPage">
-      <Title />
+      <ProgressBar /> {/*/ //== */}
       <div id="consent-form-content">
         <div id="top-half">
           <div className="text-group">
