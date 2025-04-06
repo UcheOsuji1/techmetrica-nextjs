@@ -43,6 +43,13 @@ function HomePageTwo() {
             size={Sizes.SMALL}
           />
         </Link>
+        <Link href={'/secondGame'}>
+          <GameCard
+            src={`/images/ftop1.png`}
+            alt={Games.DRONES}
+            size={Sizes.SMALL}
+          />
+        </Link>
       </div>
     </section>
   );

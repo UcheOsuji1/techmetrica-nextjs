@@ -11,7 +11,7 @@ import ProfilePage from './profile-page/profile-page';
 import Card from './Card/Card';
 import SillyQuestionPage from './Survey-page/sillyquestionpage'; // Make sure the file name and path are correct
 import ProgressBar from './ProgressBar/ProgressBar'; //==
-
+import { useSession } from 'next-auth/react';
 import { Button } from '@/components/ui/button';
 
 // import { useNavigate } from 'react-router-dom';
@@ -20,7 +20,6 @@ import Image from 'next/image';
 import OrangeButton from './orange-button/orange-button';
 
 import Timer from '@/components/clickTimer/clickTimer';
-
 
 interface FinalData {
   data: any[];
@@ -85,7 +84,7 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
         return;
       }
       if (data[robotImages[robotIndex]?.key]) {
-        setProgress(progress + (1/robotImages.length)*100); //==
+        setProgress(progress + (1 / robotImages.length) * 100); //==
         console.log(
           'progress bar is incrementing by ' + 1 / robotImages.length,
         ); //==
@@ -95,13 +94,13 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
       }
     } else {
       if (!robotIndex) return;
-      setProgress(progress - (1/robotImages.length)); //==
+      setProgress(progress - 1 / robotImages.length); //==
       console.log('progress bar is decrementing by ' + 1 / robotImages.length); //==
       setRobotIndex((prev) => prev - 1); //--go back to the previous pair of robot images.
     }
   };
 
-  const finish = () => {
+  const finish = async () => {
     onFinish({
       data: data as any,
     });
@@ -167,9 +166,9 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
       {/* //-- Marco timer component */}
       {/* //-- <Timer /> */}
       <ProgressBar progressProp={progress} /> {/* //== */}
-
       <h4 className={styles.upperHeader}>
-        Look at the emotion below. Which robot makes you feel that emotion more? {/* interesting */}
+        Look at the emotion below. Which robot makes you feel that emotion more?{' '}
+        {/* interesting */}
       </h4>
       <h3 className={styles.robotHeader}>
         {capitalizeFirstLetter(robotImages[robotIndex]?.key)}
@@ -249,7 +248,11 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
         )}
       </div>
     </Card>,
-    <SillyQuestionPage key={6} onFinish={incrementElement} progressProp={100} />,
+    <SillyQuestionPage
+      key={6}
+      onFinish={incrementElement}
+      progressProp={100}
+    />,
     <Card key={5} className={styles.resultPage} defaultButtons={false}>
       <h2>All Done!</h2>
       <p>You have successfully saved the day! Here is how you did:</p>
