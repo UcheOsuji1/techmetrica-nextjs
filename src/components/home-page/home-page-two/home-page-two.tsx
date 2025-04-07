@@ -22,7 +22,7 @@ function HomePageTwo() {
         font_size={FONT_SIZES.LARGE}
       />
       <div className="HomePageTwo__game-area">
-        <Link href={'/'}>
+        <Link href={'/trybuy-game'}>
           <GameCard
             src={`/images/${Games.TRYBUY}.png`}
             alt={Games.TRYBUY}

@@ -10,7 +10,7 @@ const WarningAlert = () => {
         <AlertTitle>Warning</AlertTitle>
         <AlertDescription>
           Games are under development and buggy! They are invisible in dark
-          mode!
+          mode.
         </AlertDescription>
       </Alert>
     </div>
