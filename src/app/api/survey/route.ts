@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import pool from '@/lib/util/db';
+import { db } from '@/lib/util/db';
 
 export async function POST(request: Request) {
   try {
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     const userEmail = null; // In a real app: getUserEmail() from session/auth
 
     // Insert into the Survey table
-    const connection = await pool.getConnection();
+    const connection = await db.getConnection();
 
     try {
       await connection.beginTransaction();

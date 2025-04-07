@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import pool from '@/lib/util/db';
+import { db } from '@/lib/util/db';
 
 export async function GET() {
   try {
-    const [rows] = await pool.query('SELECT name, description FROM Technology');
+    const [rows] = await db.query('SELECT name, description FROM Technology');
 
     if (!Array.isArray(rows)) {
       console.error('Unexpected data format from database:', rows);

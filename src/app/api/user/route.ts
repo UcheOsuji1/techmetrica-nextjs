@@ -1,12 +1,15 @@
 import { NextResponse } from 'next/server';
-import pool from '@/lib/util/db';
+import type { NextRequest } from 'next/server';
+import { db } from '@/lib/util/db';
 
 export async function POST(request: Request) {
+  const connection = await db.getConnection();
+
   try {
     const { email, username, survey = {}, ...userData } = await request.json();
+    const derivedUsername = username || email.split('@')[0];
 
-
-    const query = `
+    const userQuery = `
       INSERT INTO Users (
         email, 
         username, 
@@ -19,50 +22,45 @@ export async function POST(request: Request) {
         state,
         city
       ) 
-      VALUES (?, ?, 'Anonymous', 'User', 0, 'Not Specified', 'N/A', 'Not Specified', 'Not Specified', 'Not Specified') 
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) 
       ON DUPLICATE KEY UPDATE email = email
     `;
 
-    const username = email.split('@')[0] || email;
-    const [result] = await pool.execute(query, [email, username]);
+    await connection.execute(userQuery, [
+      email || null,
+      derivedUsername,
+      userData.firstName || 'Anonymous',
+      userData.lastName || 'User',
+      userData.age || 0,
+      userData.race || 'Not Specified',
+      userData.sex || 'N/A',
+      userData.country || 'Not Specified',
+      userData.state || 'Not Specified',
+      userData.city || 'Not Specified',
+    ]);
 
-      await connection.execute(userQuery, [
-        email || null,
-        username || email.split('@')[0], // Fallback to email prefix if username not provided
-        userData.firstName || null,
-        userData.lastName || null,
-        userData.age || null,
-        userData.race || null,
-        userData.sex || null,
-        userData.country || null,
-        userData.state || null,
-        userData.city || null,
-      ]);
+    await connection.commit();
 
+    return NextResponse.json({
+      message: 'User and survey data added successfully',
+    });
+  } catch (error: any) {
+    await connection.rollback();
 
-    if ((error as any).code === 'ER_DUP_ENTRY') {
+    if (error.code === 'ER_DUP_ENTRY') {
       return NextResponse.json(
         { error: 'Email already exists' },
         { status: 400 },
       );
     }
 
-      await connection.commit();
-      return NextResponse.json({
-        message: 'User and survey data added successfully',
-      });
-    } catch (error) {
-      await connection.rollback();
-      throw error;
-    } finally {
-      connection.release();
-    }
-  } catch (error) {
     console.error('Error inserting user and survey:', error);
     return NextResponse.json(
       { error: 'Internal server error' },
       { status: 500 },
     );
+  } finally {
+    connection.release();
   }
 }
 
@@ -91,7 +89,7 @@ export async function GET(request: Request) {
       values.push(race);
     }
 
-    const [users] = await pool.query(query, values);
+    const [users] = await db.query(query, values);
 
     return NextResponse.json({ users });
   } catch (error) {
