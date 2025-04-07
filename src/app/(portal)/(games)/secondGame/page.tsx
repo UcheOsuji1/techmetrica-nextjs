@@ -50,33 +50,43 @@ const Metaphors: any = ({ onFinish = (finalData: FinalData) => {} }) => {
   const [progress, setProgress] = useState(0); //==
 
   const gameCardClick = (option: string) => {
-    //forward/backward button
-
     if (option === 'forward') {
       if (
         metaphorIndex + 1 >= metaphorSentences.length &&
         metaphorSentences[metaphorIndex]?.key
       ) {
-        //if all questions done, go to next page
+        // If all questions are done, go to the next page
         incrementElement();
         return;
       }
-      // if (metaphorIndex + 1 >= metaphorSentences.length && data[metaphorSentences[metaphorIndex]?.key]) {//if all questions done, go to next page
-      //   incrementElement()
-      //   return
-      // }
-      setProgress(progress + (1 / robotImages.length) * 100); //==
 
-      setMetaphorIndex((prev) => prev + 2); //updates the metaphorIndex
-      console.log(metaphorIndex);
-      // if (data[metaphorSentences[metaphorIndex]?.key]) { //**
-      //   setMetaphorIndex(prev => prev + 1); //updates the metaphorIndex
-      //   console.log(metaphorIndex);
-      // }
+      // Reset the selection for the current metaphor pair
+      const name = robotImages[robotIndex].key;
+      setData((state) => ({
+        ...state,
+        [name]: robotImages[robotIndex].data.map((photo) => ({
+          selected: false,
+          photo: photo,
+        })),
+      }));
+
+      setProgress(progress + (1 / robotImages.length) * 100); // Update progress
+      setMetaphorIndex((prev) => prev + 2); // Move to the next pair of metaphors
     } else {
       if (!metaphorIndex) return;
-      setProgress(progress - (1 / robotImages.length) * 100); //==
-      setMetaphorIndex((prev) => prev - 2); //updates the metaphorIndex
+
+      // Reset the selection for the current metaphor pair
+      const name = robotImages[robotIndex].key;
+      setData((state) => ({
+        ...state,
+        [name]: robotImages[robotIndex].data.map((photo) => ({
+          selected: false,
+          photo: photo,
+        })),
+      }));
+
+      setProgress(progress - (1 / robotImages.length) * 100); // Update progress
+      setMetaphorIndex((prev) => prev - 2); // Move to the previous pair of metaphors
     }
   };
 
@@ -162,6 +172,8 @@ const Metaphors: any = ({ onFinish = (finalData: FinalData) => {} }) => {
                 className={styles.metaphorImage}
                 src={metaphorImages[metaphorIndex]}
               />
+              {metaphorSentences[metaphorIndex]?.key}{' '}
+              {/* Moved inside the wrapper */}
               {metaphorSentences[metaphorIndex]?.data.toString()}{' '}
               {/* display metaphor sentence */}
             </p>
@@ -178,6 +190,8 @@ const Metaphors: any = ({ onFinish = (finalData: FinalData) => {} }) => {
                 className={styles.metaphorImage}
                 src={metaphorImages[metaphorIndex + 1]}
               />
+              {metaphorSentences[metaphorIndex + 1]?.key}{' '}
+              {/* Moved inside the wrapper */}
               {metaphorSentences[metaphorIndex + 1]?.data.toString()}
             </p>
           </div>
