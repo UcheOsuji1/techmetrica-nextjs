@@ -22,7 +22,7 @@ export function Header() {
             <h1 className={`${roboto_slab.className}`}>TECHMETRICA</h1>
           </Link>
           <div className="navlinks">
-            <Link href="/play-games" className="navlinks__link">
+            <Link href="/" className="navlinks__link">
               <span className={`${nav_link_font}`}>Play Games</span>
             </Link>
             <Link href="/about-us" className="navlinks__link">

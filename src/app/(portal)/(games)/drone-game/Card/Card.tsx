@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import Title from '../title/title';
+import Title from '../Title/Title';
 import './Card.css';
 import { FC, useEffect, useState } from 'react';
 
@@ -38,7 +38,6 @@ const Card: FC<Card> = ({
 
   return (
     <div className={`Card ${className !== undefined ? className : ''}`.trim()}>
-      <Title />
       <div className="card-content">{children}</div>
       <div className={`card-button-section ${defaultButtons ? '' : 'hidden'}`}>
         <Button

@@ -14,7 +14,6 @@ export const authOptions: AuthOptions = {
   pages: {
     signIn: '/sign-up', // Custom signup page
   },
-  debug: true, // Enable debug mode
   secret: process.env.NEXTAUTH_SECRET,
 };
 

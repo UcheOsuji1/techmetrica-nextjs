@@ -1,0 +1,14 @@
+.Title h1 {
+  margin: 0px 0px 50px;
+  padding: 20px 10px;
+  text-align: center;
+
+  display: block;
+  border-radius: 5px;
+
+  color: white;
+  background-color: #c5c2cb;
+
+  text-shadow: 1px 3px 6px rgba(0, 0, 0, 0.41);
+  user-select: none;
+}

@@ -25,7 +25,7 @@ export default function HomePageOne() {
           bg_color="techmetrica-dark-green"
           font_size={FONT_SIZES.MEDIUM}
         />
-        <Link href="/">
+        <Link href="/trybuy-game">
           <GameCard
             src={`/images/${Games.TRYBUY}.png`}
             alt={Games.TRYBUY}
