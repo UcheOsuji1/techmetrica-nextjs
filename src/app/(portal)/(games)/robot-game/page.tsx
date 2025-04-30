@@ -183,7 +183,7 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
       <h3 className={styles.robotHeader}>
         {/* //issue here later on, when i finish last robot image question. */}
         {/* HERE */}
-        robotIndex is {robotIndex}
+        {/* robotIndex is {robotIndex} */}
         {capitalizeFirstLetter(robotImages[robotIndex]?.key)}
       </h3>
       <div className={styles.robotGameContainer}>
