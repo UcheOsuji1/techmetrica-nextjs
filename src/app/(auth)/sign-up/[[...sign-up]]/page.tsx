@@ -3,10 +3,43 @@
 import { signIn } from 'next-auth/react';
 import Image from 'next/image';
 import TechBrain from './techbrain.jpg';
+import { useSession } from 'next-auth/react';
+import { useEffect } from 'react';
 export default function SignupPage() {
+  const { data: session, status } = useSession();
+
   const handleGoogleSignup = () => {
     signIn('google', { callbackUrl: '/' });
   };
+
+  const checkUser = async () => {
+    if (!session?.user?.email) {
+      console.error('Too early');
+      return;
+    }
+
+    const email = session.user.email;
+    const username = email.split('@')[0];
+
+    try {
+      const response = await fetch('/api/newUser', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, username }),
+      });
+
+      const result = await response.json();
+      console.log('API Response:', result);
+    } catch (error) {
+      console.error('Failed to send request:', error);
+    }
+  };
+
+  useEffect(() => {
+    if (status === 'authenticated' && session) {
+      checkUser();
+    }
+  }, [session, status]);
 
   return (
     <div className=" w-full h-[700px] flex justify-center items-center">

@@ -1,0 +1,56 @@
+.technologyBox {
+  width: 250px;
+  height: 200px;
+  border: 2px solid #ff2c2c;
+  border-radius: 6px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: bold;
+  cursor: move;
+  padding: 8px;
+}
+
+.dropBin {
+  width: 250px;
+  height: 200px;
+  border: 2px solid #007bff;
+  border-radius: 6px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  text-align: center;
+  padding: 8px;
+}
+
+.droppedTechContainer {
+  width: 250px;
+  height: 200px;
+  border: 2px solid #ff2c2c;
+  border-radius: 6px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: bold;
+  cursor: default;
+  padding: 8px;
+}
+
+.techName {
+  font-size: 18px;
+}
+
+.techDescription {
+  font-size: 10px;
+  margin-top: 4px;
+  font-weight: normal;
+}

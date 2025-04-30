@@ -1,6 +1,6 @@
 import './consent-form-page.css';
 import { FC } from 'react';
-import Title from '../title/title';
+import Title from '../Title/Title';
 import OrangeButton from '../orange-button/orange-button';
 import { Button } from '@/components/ui/button';
 
@@ -11,7 +11,6 @@ interface ConsentFormPage {
 const ConsentFormPage: FC<ConsentFormPage> = ({ onConsentButtonClick }) => {
   return (
     <div className="ConsentFormPage">
-      <Title />
       <div id="consent-form-content">
         <div id="top-half">
           <div className="text-group">
