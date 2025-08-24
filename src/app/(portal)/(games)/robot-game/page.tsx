@@ -152,6 +152,7 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
 
   const handleClickRobot = (index: number) => {
     const name = robotImages[robotIndex].key;
+  
     setData((state) => ({
       ...state,
       [name]: robotImages[robotIndex].data.map((photo, i) => ({
@@ -159,6 +160,11 @@ const Robots: any = ({ onFinish = (finalData: FinalData) => {} }) => {
         photo: photo,
       })),
     }));
+  
+    // Add delay before moving to next robot
+    setTimeout(() => {
+      gameCardClick('forward');
+    }, 2500); // 2.5 seconds = 2500ms
   };
 
   const checkIsSelected = (index: number) => {
